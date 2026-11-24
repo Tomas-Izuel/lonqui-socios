@@ -3,9 +3,12 @@
 Leé primero `../CLAUDE.md` (el workspace) y las reglas del dominio en
 `../backoffice-lonqui/CLAUDE.md`: esta app escribe sobre la misma base.
 
-> **Estado (2026-11-24):** repo creado con el diseño de la app (impeccable) y las pantallas
-> navegables con **datos de muestra**. Todavía no hay Supabase, sesión ni pagos reales: eso es
-> S3 en adelante (`../docs/pipelines/2026-11-24-app-socios/01-tasks.md`).
+> **Estado (2026-11-24):** diseño de la app (impeccable) y pantallas navegables con **datos de
+> muestra** (S2 del diseño), más el **ingreso real por token** (S3): `/entrar`, `/pedir-acceso`,
+> sesión por cookies del servidor y guard. Con sesión real, Inicio muestra solo el nombre y los
+> socios vinculados (`portal_me`); cuotas, asistencia, QR, datos y suscripciones siguen siendo de
+> muestra y **solo se ven con `PORTAL_SAMPLE_DATA=1` fuera de producción**. Faltan S4 en adelante
+> (`../docs/pipelines/2026-11-24-app-socios/01-tasks.md`).
 
 ## Qué es
 

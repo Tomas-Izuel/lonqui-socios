@@ -9,12 +9,23 @@ import { SubmitButton } from './submit-button'
 interface LogoutControlProps {
   /** Server Action que cierra la sesión. */
   signOut: () => Promise<void>
-  /** Si tiene contraseña, el aviso la nombra entre las formas de volver a entrar. */
+  /** El aviso nombra solo las formas de volver a entrar que esta cuenta realmente tiene. */
   hasPassword: boolean
+  hasVerifiedEmail: boolean
+}
+
+/** "tu contraseña, un código a tu email o un enlace nuevo de la Comisión": el enlace siempre existe. */
+function entryMeans(hasPassword: boolean, hasVerifiedEmail: boolean): string {
+  const means = [
+    ...(hasPassword ? ['tu contraseña'] : []),
+    ...(hasVerifiedEmail ? ['un código a tu email'] : []),
+    'un enlace nuevo de la Comisión',
+  ]
+  return means.length === 1 ? (means[0] ?? '') : `${means.slice(0, -1).join(', ')} o ${means[means.length - 1]}`
 }
 
 /** "Cerrar sesión" con confirmación: la sesión no vence, así que cerrarla es una decisión que se explica. */
-export function LogoutControl({ signOut, hasPassword }: LogoutControlProps) {
+export function LogoutControl({ signOut, hasPassword, hasVerifiedEmail }: LogoutControlProps) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
@@ -32,11 +43,9 @@ export function LogoutControl({ signOut, hasPassword }: LogoutControlProps) {
         closeLabel="Cerrar este aviso"
         returnFocusRef={triggerRef}
       >
-        <form action={signOut} method="post" className="pt-2">
+        <form action={signOut} className="pt-2">
           <p className="text-base text-ink-soft">
-            {hasPassword
-              ? 'Para volver a entrar vas a necesitar tu contraseña, un código o un enlace del club.'
-              : 'Para volver a entrar vas a necesitar un código o un enlace del club.'}
+            Para volver a entrar vas a necesitar {entryMeans(hasPassword, hasVerifiedEmail)}.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <SubmitButton variant="ink">Cerrar sesión</SubmitButton>

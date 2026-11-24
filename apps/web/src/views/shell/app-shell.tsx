@@ -4,9 +4,11 @@ import { PillNav } from './pill-nav'
 import type { QrMember } from './qr-sheet'
 
 interface AppShellProps {
-  member: QrMember
-  /** Server Action que emite el QR de ingreso. */
-  issueQr: () => Promise<QrToken>
+  /**
+   * Con qué emitir el QR de ingreso (Server Action) y a nombre de quién. Sin esto la hoja del QR
+   * avisa que llega pronto, en vez de mostrar un QR que no es de nadie.
+   */
+  qr?: { member: QrMember; issue: () => Promise<QrToken> } | undefined
   children: ReactNode
 }
 
@@ -16,11 +18,11 @@ interface AppShellProps {
  * El contenido scrollea por debajo de la barra; `pb-nav` deja el aire para que
  * no tape nada.
  */
-export function AppShell({ member, issueQr, children }: AppShellProps) {
+export function AppShell({ qr, children }: AppShellProps) {
   return (
     <div className="relative mx-auto min-h-dvh w-full max-w-[480px] bg-ground md:border-x md:border-line">
       <main className="pb-nav">{children}</main>
-      <PillNav member={member} issueQr={issueQr} />
+      <PillNav qr={qr} />
     </div>
   )
 }

@@ -50,7 +50,7 @@ function SubscribeBody({ member, subscribe, onClose }: Omit<SubscriptionSheetBod
   if (state.status === 'success') return <Done message={state.message ?? 'Listo.'} onClose={onClose} />
 
   return (
-    <form action={formAction} method="post" className="space-y-5 pt-4">
+    <form action={formAction} className="space-y-5 pt-4">
       <input type="hidden" name="memberId" value={member.id} />
 
       <div>
@@ -93,7 +93,7 @@ function ManageBody({ member, cancel, onClose }: Omit<SubscriptionSheetBodyProps
 
   if (confirming) {
     return (
-      <form action={formAction} method="post" className="space-y-5 pt-4">
+      <form action={formAction} className="space-y-5 pt-4">
         <input type="hidden" name="memberId" value={member.id} />
         <h3 ref={confirmHeading} tabIndex={-1} className="text-lg font-semibold tracking-[-0.02em] text-ink outline-none">
           ¿Cancelar la suscripción de {member.firstName}?

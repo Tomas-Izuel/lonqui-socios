@@ -59,7 +59,7 @@ export function PasswordForm({ mode, action }: PasswordFormProps) {
   const matches = repeat.length > 0 && repeat === password
 
   return (
-    <form ref={formRef} action={formAction} method="post" noValidate className="space-y-5">
+    <form ref={formRef} action={formAction} noValidate className="space-y-5">
       {!creating ? (
         <PasswordField
           label="Contraseña actual"

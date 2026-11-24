@@ -24,7 +24,7 @@ export function ContactForm({ action, phone, email }: ContactFormProps) {
   const emailValue = state.values?.email ?? email
 
   return (
-    <form ref={formRef} action={formAction} method="post" noValidate className="space-y-5">
+    <form ref={formRef} action={formAction} noValidate className="space-y-5">
       <Field
         label="Teléfono"
         name="phone"

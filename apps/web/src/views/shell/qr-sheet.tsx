@@ -20,18 +20,35 @@ export interface QrMember {
 interface QrSheetProps {
   open: boolean
   onClose: () => void
-  /** Pide un QR nuevo. Llega inyectado (Server Action) para que la vista siga siendo pura. */
-  issue: () => Promise<QrToken>
-  member: QrMember
+  /**
+   * Cómo pedir un QR nuevo (llega inyectado, Server Action, para que la vista siga siendo pura) y a
+   * nombre de quién. Sin esto todavía no hay QR real: la hoja lo dice en vez de mostrar uno de muestra.
+   */
+  qr?: { member: QrMember; issue: () => Promise<QrToken> } | undefined
   /** Botón que abrió la hoja: a él vuelve el foco al cerrar (Safari iOS no enfoca al tocar). */
   returnFocusRef?: RefObject<HTMLElement | null>
 }
 
-export function QrSheet({ open, onClose, issue, member, returnFocusRef }: QrSheetProps) {
+export function QrSheet({ open, onClose, qr, returnFocusRef }: QrSheetProps) {
   return (
     <Sheet open={open} onClose={onClose} title="Mi QR de ingreso" variant="grow" returnFocusRef={returnFocusRef}>
-      <QrContent issue={issue} member={member} />
+      {qr ? <QrContent issue={qr.issue} member={qr.member} /> : <QrComingSoon onClose={onClose} />}
     </Sheet>
+  )
+}
+
+/** Hasta que exista el QR real (S5a) no se muestra ninguno: un QR de muestra parecería de verdad en la puerta. */
+function QrComingSoon({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="pt-2">
+      <p className="text-lg font-semibold leading-snug text-ink">El QR llega muy pronto</p>
+      <p className="mt-2 text-base text-ink-soft">
+        Cuando esté listo, vas a mostrarlo desde acá para entrar al club.
+      </p>
+      <Button variant="ink" size="lg" fullWidth className="mt-6" onClick={onClose}>
+        Entendido
+      </Button>
+    </div>
   )
 }
 
@@ -45,7 +62,7 @@ interface Snapshot {
   renewAt: number
 }
 
-function QrContent({ issue, member }: Pick<QrSheetProps, 'issue' | 'member'>) {
+function QrContent({ issue, member }: { issue: () => Promise<QrToken>; member: QrMember }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [failed, setFailed] = useState(false)
   // Arranca en 0 y el primer tick lo pone al día: leer el reloj en el render no es puro.

@@ -35,8 +35,7 @@ const PROFILE: Destination = {
 }
 
 interface PillNavProps {
-  member: QrMember
-  issueQr: () => Promise<QrToken>
+  qr?: { member: QrMember; issue: () => Promise<QrToken> } | undefined
 }
 
 /**
@@ -44,7 +43,7 @@ interface PillNavProps {
  * ingreso desde cualquier pantalla. Va anclada al ancho de la columna del shell,
  * no al del viewport.
  */
-export function PillNav({ member, issueQr }: PillNavProps) {
+export function PillNav({ qr }: PillNavProps) {
   const pathname = usePathname()
   const [qrOpen, setQrOpen] = useState(false)
   const qrButtonRef = useRef<HTMLButtonElement>(null)
@@ -76,7 +75,7 @@ export function PillNav({ member, issueQr }: PillNavProps) {
         </div>
       </div>
 
-      <QrSheet open={qrOpen} onClose={() => setQrOpen(false)} issue={issueQr} member={member} returnFocusRef={qrButtonRef} />
+      <QrSheet open={qrOpen} onClose={() => setQrOpen(false)} qr={qr} returnFocusRef={qrButtonRef} />
     </>
   )
 }
