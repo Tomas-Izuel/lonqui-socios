@@ -1,0 +1,33 @@
+# dependencies
+/node_modules
+node_modules
+
+# env files
+.env*
+!.env.example
+
+# next.js
+.next
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# impeccable: cachés y artefactos de máquina (rutas absolutas, ids de sesión)
+.impeccable/hook.cache.json
+.impeccable/questions/
+.impeccable/review/
+.impeccable/build/
+
+# catálogo de impeccable (se baja de la URL de la carta; no es nuestro)
+.impeccable/references/monochrome-hero.webp

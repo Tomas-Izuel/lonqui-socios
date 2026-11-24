@@ -1,0 +1,11 @@
+{
+  "name": "socios-lonqui",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @lonqui/web",
+    "build": "npm run build -w @lonqui/web",
+    "typecheck": "npm run typecheck -w @lonqui/core && npm run typecheck -w @lonqui/web",
+    "lint": "npm run lint -w @lonqui/core && npm run lint -w @lonqui/web"
+  }
+}

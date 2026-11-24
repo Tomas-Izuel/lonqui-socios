@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/*
+ * Tokens del contrato de dirección (.impeccable/surfaces/apps-web-src-app.md).
+ * Un solo tema claro: la app se lee al sol, no hay modo oscuro.
+ * El único croma es el naranja del club: relleno #F26A1B, texto #C2410C.
+ */
+@theme {
+  --color-ground: #fafafa;
+  --color-surface: #ffffff;
+  --color-line: #e7e7e4;
+  /*
+   * Filo de controles (botón quiet, checkbox, radios, inputs, círculos vacíos de asistencia):
+   * 3.47:1 sobre blanco, que es lo que pide WCAG 1.4.11 para identificar un control.
+   * Los divisores y bordes de superficie siguen en --color-line.
+   */
+  --color-line-strong: #8a8a85;
+  --color-hover: #f4f4f2;
+  --color-ink: #111111;
+  --color-ink-soft: #5e5e5a;
+  --color-accent: #f26a1b;
+  --color-accent-text: #c2410c;
+  --color-graphite: #111111;
+  /* Íconos inactivos sobre grafito: 7.9:1. */
+  --color-graphite-soft: #b4b4af;
+  /* Solo escritorio: el "afuera" de la columna del shell. */
+  --color-backdrop: #ededea;
+
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+
+  /* Sombras con offset y blur, nunca halos. */
+  --shadow-soft: 0 1px 2px rgb(17 17 17 / 0.04), 0 10px 24px -14px rgb(17 17 17 / 0.14);
+  --shadow-pill: 0 2px 6px rgb(17 17 17 / 0.18), 0 16px 32px -10px rgb(17 17 17 / 0.38);
+  --shadow-sheet: 0 -2px 8px rgb(17 17 17 / 0.06), 0 -20px 48px -16px rgb(17 17 17 / 0.28);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Barra píldora: alto, distancia al borde y aire extra que el contenido deja debajo. */
+  --nav-height: 68px;
+  --nav-gap: 16px;
+}
+
+/* Espacio al final del contenido para que la píldora flotante no tape nada. */
+@utility pb-nav {
+  padding-bottom: calc(var(--nav-height) + var(--nav-gap) + var(--safe-bottom) + 32px);
+}
+
+/* Montos, DNI, fechas: cifras de ancho fijo. */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    accent-color: var(--color-accent);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4bf transparent;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      background: var(--color-backdrop);
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    caret-color: var(--color-accent-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c4c4bf;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Foco: 2px de tinta con 2px de aire, 18:1 sobre el terreno. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Sobre grafito (la píldora) el anillo es claro. */
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/*
+ * Entrada única de contenido (<Reveal />). Es CSS y no JS a propósito: no deja
+ * contenido invisible si la hidratación tarda en un celular viejo y obedece
+ * solo a los dos niveles de movimiento reducido de más abajo.
+ */
+@keyframes lq-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance, 8px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lq-reveal {
+  animation: lq-reveal 0.5s var(--ease-out-expo) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/*
+ * Movimiento reducido en dos niveles con el mismo resultado:
+ *  (a) la preferencia del sistema, (b) la opción propia (data-motion="reduced" en <html>).
+ * El estado final es siempre idéntico; solo se saltea el recorrido.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lq-reveal {
+    animation: none !important;
+  }
+  /* El spinner de un botón en carga no es decoración: sin giro, "cargando" no se distingue de "trabado". */
+  .lq-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="reduced"] .lq-reveal {
+  animation: none !important;
+}
+html[data-motion="reduced"] .lq-spin {
+  animation-duration: 1s !important;
+  animation-iteration-count: infinite !important;
+}

@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#c4c4bf",
+        "createdAt": "2026-11-24T20:58:44.437Z",
+        "reason": "Claude: scrollbar thumb, browser-surface theming single use (globals.css), not a system token; not user confirmed"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "15px",
+        "createdAt": "2026-11-24T20:58:44.473Z",
+        "reason": "Claude: control label size on Button and pill-nav active label, deliberate step between 14 and 16; not user confirmed"
+      }
+    ]
+  }
+}
