@@ -1,9 +1,9 @@
 /**
- * Los datos de muestra (deudas, rachas, montos inventados) solo se muestran en desarrollo (nunca
- * en producción), con `PORTAL_SAMPLE_DATA=1`. A una persona con sesión real nunca: parecerían ciertos.
+ * Los datos de muestra (deudas, rachas, montos inventados) se muestran solo con `next dev`: en un build
+ * de producción nunca, y a una persona con sesión real tampoco, porque parecerían ciertos.
  * Lo leen las páginas (adaptadores); las vistas reciben el resultado por props.
+ * TODO(S4): se borra junto con `sampleData` cuando las pantallas lean datos reales.
  */
 export function isSampleDataEnabled(): boolean {
-  // `NODE_ENV` lo fija el build: la variable no puede activar los datos de muestra en producción.
-  return process.env.NODE_ENV !== 'production' && process.env.PORTAL_SAMPLE_DATA === '1'
+  return process.env.NODE_ENV === 'development'
 }

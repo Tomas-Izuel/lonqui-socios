@@ -3,6 +3,7 @@ import { Avatar } from '@/views/ui/avatar'
 import { Escudo } from '@/views/ui/escudo'
 import { initialsOf } from '@/views/ui/initials'
 import { Reveal } from '@/views/ui/reveal'
+import { SectionHeading } from '@/views/ui/section-heading'
 import { Row, Surface, SurfaceList } from '@/views/ui/surface'
 
 interface InicioMinimalScreenProps {
@@ -40,9 +41,9 @@ export function InicioMinimalScreen({ firstName, members }: InicioMinimalScreenP
 
       <Reveal delay={90} distance={10}>
         <section aria-labelledby="grupo" className="mt-10">
-          <h2 id="grupo" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="grupo">
             {members.length > 1 ? 'Tu grupo familiar' : 'Tu cuenta'}
-          </h2>
+          </SectionHeading>
           {members.length === 0 ? (
             <Surface>
               <p className="text-base text-ink-soft">

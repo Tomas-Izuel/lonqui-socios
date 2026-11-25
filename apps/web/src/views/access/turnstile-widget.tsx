@@ -1,8 +1,8 @@
 'use client'
 
-import { CircleAlert } from 'lucide-react'
 import Script from 'next/script'
 import { useEffect, useRef, useState } from 'react'
+import { InlineAlert } from '@/views/ui/inline-alert'
 
 interface TurnstileApi {
   render: (
@@ -80,10 +80,7 @@ export function TurnstileWidget({ siteKey, onToken, resetKey }: TurnstileWidgetP
 
   if (!siteKey) {
     return (
-      <p role="alert" className="flex items-start gap-2 text-[15px] font-medium text-accent-text">
-        <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-        <span>La verificación no está disponible en este momento. Probá de nuevo más tarde.</span>
-      </p>
+      <InlineAlert>La verificación no está disponible en este momento. Probá de nuevo más tarde.</InlineAlert>
     )
   }
 
@@ -99,10 +96,7 @@ export function TurnstileWidget({ siteKey, onToken, resetKey }: TurnstileWidgetP
       {/* Alto reservado para que el widget no empuje el botón al aparecer. */}
       <div ref={containerRef} className="min-h-[65px]" />
       {failed ? (
-        <p role="alert" className="mt-2 flex items-start gap-2 text-[15px] font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-          <span>No pudimos cargar la verificación. Revisá tu conexión y recargá la pantalla.</span>
-        </p>
+        <InlineAlert className="mt-2">No pudimos cargar la verificación. Revisá tu conexión y recargá la pantalla.</InlineAlert>
       ) : !scriptReady ? (
         <p role="status" className="mt-2 text-sm text-ink-soft">
           Cargando la verificación…

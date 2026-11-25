@@ -1,11 +1,11 @@
 'use client'
 
 import { useActionState, useRef } from 'react'
-import { Field } from './field'
+import { Field } from '@/views/ui/field'
+import { useFocusFirstInvalid } from '@/views/ui/use-focus'
 import { FormMessage } from './form-message'
 import { IDLE_FORM_STATE, type FormAction } from './form-state'
 import { SubmitButton } from './submit-button'
-import { useFocusFirstError } from './use-focus-first-error'
 
 interface ContactFormProps {
   action: FormAction
@@ -17,7 +17,7 @@ interface ContactFormProps {
 export function ContactForm({ action, phone, email }: ContactFormProps) {
   const [state, formAction] = useActionState(action, IDLE_FORM_STATE)
   const formRef = useRef<HTMLFormElement>(null)
-  useFocusFirstError(formRef, state)
+  useFocusFirstInvalid(formRef, state, state.status === 'error' && Boolean(state.fieldErrors))
 
   // Si hubo error se conserva lo que escribió; si no, lo guardado.
   const phoneValue = state.values?.phone ?? phone

@@ -2,6 +2,7 @@ import type { Profile } from '@lonqui/core'
 import { Lock } from 'lucide-react'
 import { Reveal } from '@/views/ui/reveal'
 import { ScreenHeader } from '@/views/ui/screen-header'
+import { SectionHeading } from '@/views/ui/section-heading'
 import { Surface } from '@/views/ui/surface'
 import { ContactForm } from './contact-form'
 import type { FormAction } from './form-state'
@@ -27,18 +28,18 @@ export function DatosScreen({ profile, updateContact }: DatosScreenProps) {
       <ScreenHeader title="Mis datos" backHref="/perfil" />
       <Reveal className="space-y-8 px-5">
         <section aria-labelledby="contacto-titulo">
-          <h2 id="contacto-titulo" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="contacto-titulo">
             Contacto
-          </h2>
+          </SectionHeading>
           <Surface>
             <ContactForm action={updateContact} phone={profile.phone} email={profile.email} />
           </Surface>
         </section>
 
         <section aria-labelledby="club-titulo">
-          <h2 id="club-titulo" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="club-titulo">
             Datos que fija el club
-          </h2>
+          </SectionHeading>
           <Surface padded={false}>
             <dl className="divide-y divide-line">
               {fixed.map(({ label, value, measure }) => (

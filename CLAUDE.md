@@ -7,7 +7,8 @@ Leé primero `../CLAUDE.md` (el workspace) y las reglas del dominio en
 > muestra** (S2 del diseño), más el **ingreso real por token** (S3): `/entrar`, `/pedir-acceso`,
 > sesión por cookies del servidor y guard. Con sesión real, Inicio muestra solo el nombre y los
 > socios vinculados (`portal_me`); cuotas, asistencia, QR, datos y suscripciones siguen siendo de
-> muestra y **solo se ven con `PORTAL_SAMPLE_DATA=1` fuera de producción**. Faltan S4 en adelante
+> muestra y **solo se ven con `next dev` (nunca en un build de producción)**. Para ver el Inicio real
+> con una cuenta de verdad: `npm run build && npm run start -w @lonqui/web`. Faltan S4 en adelante
 > (`../docs/pipelines/2026-11-24-app-socios/01-tasks.md`).
 
 ## Qué es

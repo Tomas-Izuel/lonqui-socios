@@ -1,7 +1,6 @@
 import 'server-only'
 import { normalizePhoneAR, REDEEM_STATUSES, type RedeemInput, type RedeemResult, type RedeemStatus } from '@lonqui/core'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { serverConfig } from '@/lib/supabase/config'
 import { createMemorySessionClient, createSessionClient } from '@/lib/supabase/server'
 import { createSessionHash, createSyntheticUser, deleteAuthUser, revokeUndeliveredSession } from './auth-admin'
 import { logError, logWarn } from './log'
@@ -119,7 +118,8 @@ export async function redeemToken(input: RedeemInput): Promise<RedeemResult> {
     }
 
     // 6. consume
-    const phone = input.phone ? normalizePhoneAR(input.phone, serverConfig().defaultPhoneAreaCode) : null
+    // TODO(M2): pasar settings.default_phone_area_code como segundo argumento.
+    const phone = input.phone ? normalizePhoneAR(input.phone) : null
     const { data: consumeRows, error: consumeError } = await admin.rpc('portal_token_consume', {
       p_token: input.token,
       p_user_id: userId,
@@ -131,12 +131,13 @@ export async function redeemToken(input: RedeemInput): Promise<RedeemResult> {
       p_terms_accepted: input.termsAccepted,
     })
     const consumed = consumeRows?.[0]
-    if (consumeError || !consumed || consumed.status !== 'ok') {
-      if (consumeError || !consumed) logError('redeem_consume_failed', { tokenId: peek.token_id, rpcCode: consumeError?.code })
+    const infraFailed = Boolean(consumeError) || !consumed
+    if (infraFailed || consumed.status !== 'ok') {
+      if (infraFailed) logError('redeem_consume_failed', { tokenId: peek.token_id, rpcCode: consumeError?.code })
       // Sin ok: el usuario nuevo se borra (y con él sus sesiones); si era una cuenta existente se revoca la sesión no entregada.
       if (createdUserId) await cleanupCreatedUser()
       else await revokeUndeliveredSession(mintedAccessToken, userId)
-      return { status: consumeError || !consumed ? 'error' : asStatus(consumed.status) }
+      return { status: infraFailed ? 'error' : asStatus(consumed.status) }
     }
 
     // El token ya está consumido y la cuenta existe: de acá en más el usuario no se borra.

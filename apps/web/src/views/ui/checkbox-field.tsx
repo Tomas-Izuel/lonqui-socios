@@ -1,6 +1,7 @@
-import { Check, CircleAlert } from 'lucide-react'
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { Check } from 'lucide-react'
+import type { InputHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { FieldMessages, useFieldA11y } from './field-shell'
 
 interface CheckboxFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className' | 'type'> {
   children: ReactNode
@@ -12,22 +13,19 @@ interface CheckboxFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
  * no con color: marcada es grafito con tilde blanca, igual que el interruptor de Perfil.
  */
 export function CheckboxField({ children, error, ...input }: CheckboxFieldProps) {
-  const id = useId()
-  const errorId = `${id}-error`
+  const field = useFieldA11y(false, error)
 
   return (
     <div>
-      <label htmlFor={id} className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
+      <label htmlFor={field.id} className="flex min-h-11 cursor-pointer items-start gap-3 py-2">
         <span className="relative mt-px inline-flex size-6 shrink-0">
           <input
             {...input}
-            id={id}
+            {...field.control}
             type="checkbox"
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? errorId : undefined}
             className={cn(
               'peer size-6 cursor-pointer appearance-none rounded-md border bg-surface transition-colors checked:border-ink checked:bg-ink',
-              error ? 'border-accent-text' : 'border-line-strong',
+              field.borderClass,
             )}
           />
           <Check
@@ -38,12 +36,7 @@ export function CheckboxField({ children, error, ...input }: CheckboxFieldProps)
         </span>
         <span className="min-w-0 text-base text-ink">{children}</span>
       </label>
-      {error ? (
-        <p id={errorId} className="mt-1 flex items-start gap-1.5 text-sm font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-          <span>{error}</span>
-        </p>
-      ) : null}
+      <FieldMessages field={field} error={error} tight />
     </div>
   )
 }

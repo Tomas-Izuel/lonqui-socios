@@ -8,6 +8,7 @@ import { cn } from '@/lib/cn'
 import { DURATION, EASE_OUT_EXPO } from '@/lib/motion'
 import { countLabel } from '@/views/pago/payable'
 import { useMotionPreference } from '@/views/shell/motion-preference'
+import { memberLabel } from '@/views/ui/member-label'
 import { Reveal } from '@/views/ui/reveal'
 import { ScreenHeader } from '@/views/ui/screen-header'
 import { Surface } from '@/views/ui/surface'
@@ -78,7 +79,7 @@ export function AsistenciaScreen({ members, attendance, todayIso }: AsistenciaSc
                             : 'border-line-strong bg-surface text-ink hover:bg-hover',
                         )}
                       >
-                        {member.isSelf ? 'Vos' : member.firstName}
+                        {memberLabel(member)}
                       </span>
                     </label>
                   )
@@ -109,7 +110,7 @@ function MemberDays({ member, data, todayIso }: { member: GroupMember; data: Att
   const held = monthDays.filter((day) => classState(day, todayIso) !== 'proxima')
   const came = held.filter((day) => day.attended).length
 
-  const who = member.isSelf ? 'Vos' : member.firstName
+  const who = memberLabel(member)
 
   if (!data || data.recent.length === 0) {
     return (

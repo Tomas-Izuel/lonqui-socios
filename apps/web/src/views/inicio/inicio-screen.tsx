@@ -7,6 +7,7 @@ import { ButtonLink } from '@/views/ui/button'
 import { Escudo } from '@/views/ui/escudo'
 import { Money } from '@/views/ui/money'
 import { Reveal } from '@/views/ui/reveal'
+import { SectionHeading } from '@/views/ui/section-heading'
 import { Row, Surface, SurfaceList } from '@/views/ui/surface'
 import { StatusMark } from '@/views/ui/status-mark'
 import { StreakStrip } from './streak-strip'
@@ -65,9 +66,9 @@ export function InicioScreen({ firstName, account, attendance, viewerIsGuardian,
 
       <Reveal delay={90} distance={10}>
         <section aria-labelledby="grupo" className="mt-10">
-          <h2 id="grupo" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="grupo">
             {members.length > 1 ? 'Tu grupo familiar' : 'Tu cuenta'}
-          </h2>
+          </SectionHeading>
           {members.length === 0 ? (
             <Surface>
               <p className="text-base text-ink-soft">
@@ -96,9 +97,9 @@ export function InicioScreen({ firstName, account, attendance, viewerIsGuardian,
         </section>
 
         <section aria-labelledby="racha" className="mt-10">
-          <h2 id="racha" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="racha">
             Tu racha
-          </h2>
+          </SectionHeading>
           <Surface>
             <StreakBody attendance={selfAttendance} />
           </Surface>

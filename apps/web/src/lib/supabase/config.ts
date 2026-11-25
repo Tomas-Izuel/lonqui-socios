@@ -21,20 +21,12 @@ const TURNSTILE_TEST_KEY = /^[123]x0{6,}/
 const serverSchema = z
   .object({
     secretKey: z.string().min(1),
-    syntheticEmailDomain: z.string().min(3),
     turnstileSecretKey: z.string().min(1),
-    /** Site key pública de Turnstile: el servidor solo la mira para rechazar la de prueba en producción. */
-    turnstileSiteKey: z.string().optional(),
-    /** Código de área por defecto del club para teléfonos sin característica (opcional hasta que M2 lo confirme). */
-    defaultPhoneAreaCode: z.string().optional(),
   })
   .superRefine((value, ctx) => {
-    if (process.env.NODE_ENV !== 'production') return
-    if (TURNSTILE_TEST_KEY.test(value.turnstileSecretKey)) {
+    // Con el secreto real, una site key de prueba no verifica nada: el captcha falla cerrado. Alcanza con mirar el secreto.
+    if (process.env.NODE_ENV === 'production' && TURNSTILE_TEST_KEY.test(value.turnstileSecretKey)) {
       ctx.addIssue({ code: 'custom', path: ['turnstileSecretKey'], message: 'clave de prueba en producción' })
-    }
-    if (value.turnstileSiteKey && TURNSTILE_TEST_KEY.test(value.turnstileSiteKey)) {
-      ctx.addIssue({ code: 'custom', path: ['turnstileSiteKey'], message: 'clave de prueba en producción' })
     }
   })
 
@@ -63,10 +55,7 @@ export function serverConfig() {
   if (serverCache) return serverCache
   const parsed = serverSchema.safeParse({
     secretKey: process.env.SUPABASE_SECRET_KEY,
-    syntheticEmailDomain: process.env.PORTAL_SYNTHETIC_EMAIL_DOMAIN,
     turnstileSecretKey: process.env.TURNSTILE_SECRET_KEY,
-    turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || undefined,
-    defaultPhoneAreaCode: process.env.PORTAL_DEFAULT_PHONE_AREA_CODE || undefined,
   })
   if (!parsed.success) fail('servidor', parsed.error)
   serverCache = parsed.data

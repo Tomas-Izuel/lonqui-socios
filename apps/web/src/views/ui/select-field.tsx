@@ -1,6 +1,7 @@
-import { ChevronDown, CircleAlert } from 'lucide-react'
-import { useId, type ReactNode, type SelectHTMLAttributes } from 'react'
+import { ChevronDown } from 'lucide-react'
+import type { ReactNode, SelectHTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
+import { FieldShell, useFieldA11y } from './field-shell'
 
 interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className'> {
   label: string
@@ -10,23 +11,17 @@ interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>,
 
 /** Lista desplegable nativa (en el celular abre el selector del sistema), con la misma cara que `Field`. */
 export function SelectField({ label, error, children, ...select }: SelectFieldProps) {
-  const id = useId()
-  const errorId = `${id}-error`
+  const field = useFieldA11y(false, error)
 
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-[15px] font-semibold text-ink">
-        {label}
-      </label>
+    <FieldShell field={field} label={label} error={error}>
       <div className="relative">
         <select
           {...select}
-          id={id}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          {...field.control}
           className={cn(
             'block min-h-12 w-full appearance-none rounded-2xl border bg-surface pl-4 pr-12 text-base text-ink',
-            error ? 'border-accent-text' : 'border-line-strong',
+            field.borderClass,
           )}
         >
           {children}
@@ -37,12 +32,6 @@ export function SelectField({ label, error, children, ...select }: SelectFieldPr
           strokeWidth={1.75}
         />
       </div>
-      {error ? (
-        <p id={errorId} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-          <span>{error}</span>
-        </p>
-      ) : null}
-    </div>
+    </FieldShell>
   )
 }

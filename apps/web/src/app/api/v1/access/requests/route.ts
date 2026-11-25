@@ -1,6 +1,6 @@
 import { accessRequestInputSchema, normalizePhoneAR, type AccessRequestResult } from '@lonqui/core'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { serverConfig } from '@/lib/supabase/config'
+import { badRequest, jsonNoStore, parseJsonBody } from '@/server/http'
 import { logWarn } from '@/server/log'
 import { allowRequest, getClientIp } from '@/server/rate-limit'
 import { guardJsonPost } from '@/server/request-guard'
@@ -9,7 +9,6 @@ import { verifyTurnstile } from '@/server/turnstile'
 // Pedido de acceso de quien no tiene invitación. La respuesta es SIEMPRE { received: true }: nunca
 // dice si un DNI existe ni si el pedido se descartó por un límite.
 
-const NO_STORE = { 'Cache-Control': 'no-store' } as const
 const RECEIVED: AccessRequestResult = { received: true }
 
 /** `p_client_key` cuando no hay IP: una constante, nunca un dato de la persona. */
@@ -17,10 +16,6 @@ const UNKNOWN_CLIENT = 'unknown-client'
 
 /** La tabla guarda `phone_raw` con un máximo de 30 (check en la base); el schema deja 40. */
 const PHONE_RAW_MAX = 30
-
-function bad(error: string) {
-  return Response.json({ error }, { status: 400, headers: NO_STORE })
-}
 
 export async function POST(request: Request) {
   const rejected = guardJsonPost(request)
@@ -31,27 +26,19 @@ export async function POST(request: Request) {
   // Límite por instancia: se descarta en silencio igual que el de la base (misma respuesta).
   if (!allowRequest('requests', ip)) {
     logWarn('access_request_rate_limited_memory')
-    return Response.json(RECEIVED, { headers: NO_STORE })
+    return jsonNoStore(RECEIVED)
   }
 
-  let json: unknown
-  try {
-    json = await request.json()
-  } catch {
-    return bad('invalid_json')
-  }
-
-  const parsed = accessRequestInputSchema.safeParse(json)
-  if (!parsed.success || parsed.data.phone.length > PHONE_RAW_MAX) {
-    const issue = parsed.success ? null : parsed.error.issues[0]
-    return bad(issue ? `${String(issue.path[0] ?? 'body')}: ${issue.message}` : 'phone: Teléfono demasiado largo')
-  }
-  const input = parsed.data
+  const body = await parseJsonBody(request, accessRequestInputSchema)
+  if (body.response) return body.response
+  const input = body.data
+  if (input.phone.length > PHONE_RAW_MAX) return badRequest('phone: Teléfono demasiado largo')
 
   // Captcha ANTES de tocar la base. Mensaje genérico: no se distingue vencido de inválido.
-  if (!(await verifyTurnstile(input.captchaToken, ip))) return bad('captcha')
+  if (!(await verifyTurnstile(input.captchaToken, ip))) return badRequest('captcha')
 
-  const phone = normalizePhoneAR(input.phone, serverConfig().defaultPhoneAreaCode)
+  // TODO(M2): pasar settings.default_phone_area_code como segundo argumento.
+  const phone = normalizePhoneAR(input.phone)
 
   try {
     const { data, error } = await createAdminClient().rpc('portal_submit_access_request', {
@@ -77,5 +64,5 @@ export async function POST(request: Request) {
     logWarn('access_request_unexpected')
   }
 
-  return Response.json(RECEIVED, { headers: NO_STORE })
+  return jsonNoStore(RECEIVED)
 }

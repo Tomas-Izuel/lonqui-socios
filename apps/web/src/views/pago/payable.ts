@@ -1,4 +1,5 @@
 import { formatPeriod, type GroupMember } from '@lonqui/core'
+import { memberLabel } from '@/views/ui/member-label'
 
 /** Lo que se puede pagar de un integrante: solo deuda vencida, nunca un monto libre. */
 export interface PayableDebt {
@@ -36,7 +37,7 @@ export function toPayableDebts(members: GroupMember[]): PayableDebt[] {
     .filter((member) => member.debtCents > 0)
     .map((member) => ({
       memberId: member.id,
-      name: member.isSelf ? 'Vos' : member.firstName,
+      name: memberLabel(member),
       amountCents: member.debtCents,
       months: overdueMonths(member),
       hasSubscription: member.subscription.active,

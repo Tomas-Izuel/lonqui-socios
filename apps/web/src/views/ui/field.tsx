@@ -1,6 +1,6 @@
-import { CircleAlert } from 'lucide-react'
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import type { InputHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { FieldShell, useFieldA11y } from './field-shell'
 
 interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className'> {
   label: string
@@ -19,41 +19,22 @@ interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 
  * naranja quemado, el mismo que ya significa "atención" en toda la app.
  */
 export function Field({ label, hint, error, trailing, ...input }: FieldProps) {
-  const id = useId()
-  const hintId = `${id}-hint`
-  const errorId = `${id}-error`
-  const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined
+  const field = useFieldA11y(Boolean(hint), error)
 
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-[15px] font-semibold text-ink">
-        {label}
-      </label>
+    <FieldShell field={field} label={label} hint={hint} error={error}>
       <div className="relative">
         <input
           {...input}
-          id={id}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
+          {...field.control}
           className={cn(
             'block min-h-12 w-full rounded-2xl border bg-surface px-4 text-base text-ink transition-colors read-only:bg-ground',
-            error ? 'border-accent-text' : 'border-line-strong',
+            field.borderClass,
             trailing ? 'pr-14' : null,
           )}
         />
         {trailing ? <div className="absolute inset-y-0 right-1 flex items-center">{trailing}</div> : null}
       </div>
-      {hint ? (
-        <p id={hintId} className="mt-1.5 text-sm text-ink-soft">
-          {hint}
-        </p>
-      ) : null}
-      {error ? (
-        <p id={errorId} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-          <span>{error}</span>
-        </p>
-      ) : null}
-    </div>
+    </FieldShell>
   )
 }

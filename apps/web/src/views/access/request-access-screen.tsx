@@ -1,19 +1,21 @@
 'use client'
 
 import { accessRequestInputSchema, REDEEM_MESSAGES } from '@lonqui/core'
-import { Check, CircleAlert, Plus } from 'lucide-react'
+import { Check, Plus } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Field } from '@/views/perfil/field'
 import { Button, ButtonLink } from '@/views/ui/button'
+import { Field } from '@/views/ui/field'
+import { InlineAlert } from '@/views/ui/inline-alert'
 import { Reveal } from '@/views/ui/reveal'
+import { SectionHeading } from '@/views/ui/section-heading'
+import { SelectField } from '@/views/ui/select-field'
 import { Surface } from '@/views/ui/surface'
+import { TextAreaField } from '@/views/ui/textarea-field'
+import { FIRST_INVALID, useFocusAfterRender } from '@/views/ui/use-focus'
 import { AccessFrame, NoScriptNotice } from './access-frame'
 import { submitAccessRequest, type AccessRequestOutcome } from './access-api'
 import { cleanDni, toFieldErrors } from './access-errors'
-import { SelectField } from './select-field'
-import { TextAreaField } from './textarea-field'
 import { TurnstileWidget } from './turnstile-widget'
-import { FIRST_INVALID, useSubmitFocus } from './use-submit-focus'
 
 const MAX_PEOPLE = 10
 
@@ -75,7 +77,7 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
   const [done, setDone] = useState(false)
 
   const formRef = useRef<HTMLFormElement>(null)
-  const focusAfterRender = useSubmitFocus(formRef)
+  const focusAfterRender = useFocusAfterRender(formRef)
   const doneHeadingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -191,9 +193,9 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
 
         <form ref={formRef} method="post" noValidate onSubmit={onSubmit} className="mt-8 space-y-8">
           <section aria-labelledby="tus-datos">
-            <h2 id="tus-datos" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+            <SectionHeading id="tus-datos">
               Tus datos
-            </h2>
+            </SectionHeading>
             <Surface className="space-y-5">
               <Field
                 label="Nombre"
@@ -364,18 +366,15 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
           </section>
 
           <section aria-labelledby="verificacion">
-            <h2 id="verificacion" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+            <SectionHeading id="verificacion">
               Verificación
-            </h2>
+            </SectionHeading>
             <TurnstileWidget siteKey={turnstileSiteKey} onToken={setCaptchaToken} resetKey={captchaReset} />
           </section>
 
           <div>
             {formError ? (
-              <p role="alert" className="mb-4 flex items-start gap-2 text-[15px] font-medium text-accent-text">
-                <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-                <span>{formError}</span>
-              </p>
+              <InlineAlert className="mb-4">{formError}</InlineAlert>
             ) : null}
             <Button
               type="submit"

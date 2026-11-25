@@ -1,5 +1,7 @@
 'use client'
 
+import { ERROR_BODY, ERROR_RETRY, ERROR_TITLE } from '@/views/estados/error-copy'
+
 /**
  * Error del layout raíz. Reemplaza al layout entero, así que no tiene Tailwind, ni `next/font`, ni
  * el provider de movimiento: define su propio documento y usa la fuente del sistema. Los valores son
@@ -30,11 +32,9 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           }}
         >
           <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.03em' }}>
-            No pudimos cargar esta pantalla
+            {ERROR_TITLE}
           </h1>
-          <p style={{ margin: '12px 0 0', color: '#5E5E5A' }}>
-            Puede ser la señal. Tu cuenta y tus pagos no se tocaron. Probá de nuevo en un momento.
-          </p>
+          <p style={{ margin: '12px 0 0', color: '#5E5E5A' }}>{ERROR_BODY}</p>
           <button
             type="button"
             onClick={() => retry()}
@@ -53,7 +53,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
               touchAction: 'manipulation',
             }}
           >
-            Reintentar
+            {ERROR_RETRY}
           </button>
         </main>
       </body>

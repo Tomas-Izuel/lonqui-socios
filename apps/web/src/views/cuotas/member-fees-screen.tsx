@@ -7,6 +7,7 @@ import { ButtonLink } from '@/views/ui/button'
 import { Money } from '@/views/ui/money'
 import { Reveal } from '@/views/ui/reveal'
 import { ScreenHeader } from '@/views/ui/screen-header'
+import { SectionHeading } from '@/views/ui/section-heading'
 import { StatusMark } from '@/views/ui/status-mark'
 import { Row, Surface, SurfaceList } from '@/views/ui/surface'
 import { FeeMark } from './fee-mark'
@@ -61,9 +62,9 @@ export function MemberFeesScreen({ member, canPay, onStartPayment }: MemberFeesS
         </Reveal>
 
         <section aria-labelledby="suscripcion" className="mt-10">
-          <h2 id="suscripcion" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="suscripcion">
             Débito automático
-          </h2>
+          </SectionHeading>
           <Surface>
             <SubscriptionBody member={member} owes={owes} />
             <ButtonLink href="/perfil/suscripciones" variant="quiet" fullWidth className="mt-4">
@@ -74,9 +75,9 @@ export function MemberFeesScreen({ member, canPay, onStartPayment }: MemberFeesS
         </section>
 
         <section aria-labelledby="cuotas" className="mt-10">
-          <h2 id="cuotas" className="mb-3 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
+          <SectionHeading id="cuotas">
             Cuotas
-          </h2>
+          </SectionHeading>
           {member.fees.length === 0 ? (
             <Surface>
               <p className="text-base text-ink-soft">

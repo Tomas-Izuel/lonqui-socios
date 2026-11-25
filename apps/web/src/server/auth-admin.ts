@@ -1,6 +1,5 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { serverConfig } from '@/lib/supabase/config'
 import { logWarn } from './log'
 
 /**
@@ -10,9 +9,16 @@ import { logWarn } from './log'
 
 export type OtpType = 'magiclink' | 'recovery'
 
+/**
+ * Dominio sin buzón de los emails sintéticos (`<uuid>@dominio`). Es una constante y no una variable de entorno:
+ * es el mismo en todos los ambientes. TODO(antes de producción): reemplazar por un subdominio propio del club
+ * sin buzón (el hosted puede validar el dominio; `example.com` es reservado y nunca tiene buzón).
+ */
+const SYNTHETIC_EMAIL_DOMAIN = 'sin-correo.example.com'
+
 /** Crea el usuario de Auth de una cuenta nueva: email sintético sin buzón, ya confirmado, sin contraseña. */
 export async function createSyntheticUser(): Promise<{ userId: string } | null> {
-  const email = `${crypto.randomUUID()}@${serverConfig().syntheticEmailDomain}`
+  const email = `${crypto.randomUUID()}@${SYNTHETIC_EMAIL_DOMAIN}`
   const { data, error } = await createAdminClient().auth.admin.createUser({ email, email_confirm: true })
   if (error || !data.user) {
     logWarn('auth_create_user_failed', { httpStatus: error?.status, authCode: error?.code })

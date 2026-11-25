@@ -1,4 +1,5 @@
-import { Check, CircleAlert } from 'lucide-react'
+import { Check } from 'lucide-react'
+import { InlineAlert } from '@/views/ui/inline-alert'
 import type { FormState } from './form-state'
 
 /**
@@ -19,9 +20,6 @@ export function FormMessage({ state }: { state: FormState }) {
   }
 
   return (
-    <p role="alert" className="flex items-start gap-2 text-[15px] font-medium text-accent-text">
-      <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-      <span>{state.message}</span>
-    </p>
+    <InlineAlert>{state.message}</InlineAlert>
   )
 }

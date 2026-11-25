@@ -2,7 +2,8 @@
 
 import type { GroupMember } from '@lonqui/core'
 import { formatDayShort } from '@lonqui/core'
-import { useActionState, useEffect, useRef, useState } from 'react'
+import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 import { Button, ButtonLink } from '@/views/ui/button'
 import { Money } from '@/views/ui/money'
 import { FormMessage } from './form-message'
@@ -28,6 +29,15 @@ function DebtNotice({ member }: { member: GroupMember }) {
       <ButtonLink href={`/cuotas/${member.id}`} variant="link" className="mt-1 -ml-1">
         Pagar la deuda de {member.firstName}
       </ButtonLink>
+    </div>
+  )
+}
+
+function SummaryRow({ label, valueClassName, children }: { label: string; valueClassName?: string; children: ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+      <dt className="text-sm text-ink-soft">{label}</dt>
+      <dd className={cn('text-base font-semibold text-ink', valueClassName)}>{children}</dd>
     </div>
   )
 }
@@ -116,23 +126,18 @@ function ManageBody({ member, cancel, onClose }: Omit<SubscriptionSheetBodyProps
   return (
     <div className="space-y-5 pt-4">
       <dl className="divide-y divide-line rounded-2xl border border-line">
-        <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-          <dt className="text-sm text-ink-soft">Cuota mensual</dt>
-          <dd className="text-base font-semibold text-ink">
-            <Money cents={subscription.amountCents} />
-          </dd>
-        </div>
+        <SummaryRow label="Cuota mensual">
+          <Money cents={subscription.amountCents} />
+        </SummaryRow>
         {subscription.nextChargeOn ? (
-          <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-            <dt className="text-sm text-ink-soft">Próximo débito</dt>
-            <dd className="num text-base font-semibold text-ink">{formatDayShort(subscription.nextChargeOn)}</dd>
-          </div>
+          <SummaryRow label="Próximo débito" valueClassName="num">
+            {formatDayShort(subscription.nextChargeOn)}
+          </SummaryRow>
         ) : null}
         {subscription.methodLabel ? (
-          <div className="flex items-baseline justify-between gap-4 px-4 py-3">
-            <dt className="text-sm text-ink-soft">Medio</dt>
-            <dd className="text-right text-base font-semibold text-ink">{subscription.methodLabel}</dd>
-          </div>
+          <SummaryRow label="Medio" valueClassName="text-right">
+            {subscription.methodLabel}
+          </SummaryRow>
         ) : null}
       </dl>
 

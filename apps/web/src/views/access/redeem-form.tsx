@@ -1,19 +1,19 @@
 'use client'
 
 import { redeemInputSchema, REDEEM_MESSAGES, type RedeemInput } from '@lonqui/core'
-import { CircleAlert } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Field } from '@/views/perfil/field'
 import { Button } from '@/views/ui/button'
+import { CheckboxField } from '@/views/ui/checkbox-field'
+import { Field } from '@/views/ui/field'
+import { InlineAlert } from '@/views/ui/inline-alert'
 import { Reveal } from '@/views/ui/reveal'
 import { Surface } from '@/views/ui/surface'
+import { FIRST_INVALID, STAGE_HEADING, useFocusAfterRender } from '@/views/ui/use-focus'
 import { redeemInvitation } from './access-api'
 import { cleanDni, toFieldErrors } from './access-errors'
-import { CheckboxField } from './checkbox-field'
 import { isBlockedStatus, RedeemBlocked, type BlockedStatus } from './redeem-blocked'
 import { TermsLink } from './terms-sheet'
-import { FIRST_INVALID, STAGE_HEADING, useSubmitFocus } from './use-submit-focus'
 
 interface Values {
   firstName: string
@@ -57,7 +57,7 @@ export function RedeemForm({ token }: RedeemFormProps) {
   const [entering, setEntering] = useState(false)
 
   const stageRef = useRef<HTMLDivElement>(null)
-  const focusAfterRender = useSubmitFocus(stageRef)
+  const focusAfterRender = useFocusAfterRender(stageRef)
 
   const setText = (field: Exclude<keyof Values, 'terms'>) => (event: ChangeEvent<HTMLInputElement>) => {
     const value = field === 'personDni' || field === 'checkDni' ? cleanDni(event.target.value) : event.target.value
@@ -237,10 +237,7 @@ export function RedeemForm({ token }: RedeemFormProps) {
       )}
 
       {formError ? (
-        <p role="alert" className="flex items-start gap-2 text-[15px] font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} />
-          <span>{formError}</span>
-        </p>
+        <InlineAlert>{formError}</InlineAlert>
       ) : null}
 
       <Button type="submit" size="lg" fullWidth loading={pending}>
