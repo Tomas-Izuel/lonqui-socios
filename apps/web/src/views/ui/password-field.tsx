@@ -23,7 +23,7 @@ export function PasswordField(props: PasswordFieldProps) {
           onClick={() => setVisible((current) => !current)}
           aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
           aria-pressed={visible}
-          className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-hover active:bg-hover"
+          className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-white/70 active:bg-white"
         >
           {visible ? (
             <EyeOff aria-hidden="true" className="size-5" strokeWidth={1.75} />

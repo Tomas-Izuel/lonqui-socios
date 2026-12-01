@@ -1,42 +1,32 @@
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import type { HTMLAttributes, MouseEvent, ReactNode } from 'react'
+import type { ComponentProps, MouseEvent, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
+import { Cristal } from './cristal'
 
-interface SurfaceProps extends HTMLAttributes<HTMLElement> {
-  /** 'card' = 20px, 'sheet' = 28px. */
+interface SurfaceProps extends Omit<ComponentProps<typeof Cristal>, 'variant' | 'padding' | 'as'> {
+  /** 'card' = lámina chica (24px), 'sheet' = lámina héroe (32px). */
   radius?: 'card' | 'sheet'
   /** Relleno interno. Apagalo cuando adentro va una `SurfaceList` que llega a los bordes. */
   padded?: boolean
   as?: 'div' | 'section' | 'article'
 }
 
-/** Contenedor blanco con filo de 1px y sombra suave. Nunca va adentro de otra `Surface`. */
-export function Surface({ radius = 'card', padded = true, as: Tag = 'div', className, ...rest }: SurfaceProps) {
-  return (
-    <Tag
-      className={cn(
-        'border border-line bg-surface shadow-soft',
-        radius === 'card' ? 'rounded-card' : 'rounded-sheet',
-        padded && 'p-5',
-        className,
-      )}
-      {...rest}
-    />
-  )
+/** Lámina de cristal de apoyo de listas y formularios (`Cristal` con la API de siempre). Nunca va adentro de otra `Surface`. */
+export function Surface({ radius = 'card', padded = true, ...rest }: SurfaceProps) {
+  return <Cristal variant={radius === 'card' ? 'small' : 'hero'} padding={padded ? 'md' : 'none'} still {...rest} />
 }
 
-/** Filas separadas por filo fino dentro de UNA sola superficie (no tarjetas sueltas). */
+/** Filas separadas por filo fino dentro de UNA sola lámina de cristal (no tarjetas sueltas). */
 export function SurfaceList({
-  radius,
   className,
   children,
   ...rest
-}: Omit<SurfaceProps, 'padded' | 'as'> & { children: ReactNode }) {
+}: Omit<SurfaceProps, 'padded' | 'as' | 'radius'> & { children: ReactNode }) {
   return (
-    <Surface radius={radius} padded={false} className={cn('overflow-hidden', className)} {...rest}>
-      <ul className="divide-y divide-line">{children}</ul>
-    </Surface>
+    <Cristal variant="list" still className={className} {...rest}>
+      <ul className="divide-y divide-line/70">{children}</ul>
+    </Cristal>
   )
 }
 
@@ -58,7 +48,7 @@ interface RowProps {
 
 const ROW_BASE =
   'flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-offset-[-2px]'
-const ROW_INTERACTIVE = 'hover:bg-hover active:bg-hover'
+const ROW_INTERACTIVE = 'hover:bg-white/50 active:bg-white/70'
 
 export function Row({ leading, title, description, trailing, chevron, href, onClick, className }: RowProps) {
   const interactive = Boolean(href || onClick)
@@ -68,7 +58,7 @@ export function Row({ leading, title, description, trailing, chevron, href, onCl
     <>
       {leading ? <span className="shrink-0">{leading}</span> : null}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-base font-semibold leading-snug text-ink">{title}</span>
+        <span className="block break-words text-base font-bold leading-snug text-ink">{title}</span>
         {description ? <span className="block text-sm leading-snug text-ink-soft">{description}</span> : null}
       </span>
       {trailing ? <span className="shrink-0 text-right">{trailing}</span> : null}

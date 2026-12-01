@@ -17,13 +17,13 @@ interface AvatarProps {
   className?: string
 }
 
-/** Iniciales sobre fondo neutro: ningún color por persona, el croma es del club. */
+/** Iniciales en tinta sobre un círculo durazno translúcido (12.9:1 como mínimo): ningún color por persona, el croma es del club. */
 export function Avatar({ initials, size = 'md', label, className }: AvatarProps) {
   return (
     <span
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       className={cn(
-        'inline-flex shrink-0 select-none items-center justify-center rounded-full bg-[#efefec] font-semibold tracking-wide text-ink',
+        'inline-flex shrink-0 select-none items-center justify-center rounded-full border border-white/70 bg-accent/20 font-semibold tracking-wide text-ink',
         SIZES[size],
         className,
       )}

@@ -1,133 +1,156 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T00:00:00-03:00",
+  "generatedAt": "2026-11-30T00:00:00-03:00",
   "title": "Design System: Lonqui Socios",
   "extensions": {
     "colorMeta": {
-      "accent": { "role": "primary", "displayName": "Naranja del Club", "canonical": "#F26A1B", "tonalRamp": ["#5A2205", "#8A3508", "#B94A0E", "#DB560A", "#E85F10", "#F26A1B", "#F79A62", "#FCD9C0"] },
-      "accent-text": { "role": "primary", "displayName": "Naranja Quemado", "canonical": "#C2410C", "tonalRamp": ["#431407", "#7C2D12", "#9A3412", "#C2410C", "#EA580C", "#F26A1B", "#FDBA74", "#FFEDD5"] },
-      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#111111", "tonalRamp": ["#111111", "#2A2A2A", "#5E5E5A", "#8A8A85", "#B4B4AF", "#E7E7E4", "#F4F4F2", "#FAFAFA"] },
-      "ground": { "role": "neutral", "displayName": "Terreno", "canonical": "#FAFAFA", "tonalRamp": ["#111111", "#5E5E5A", "#8A8A85", "#B4B4AF", "#E7E7E4", "#EDEDEA", "#F4F4F2", "#FAFAFA"] },
-      "line-strong": { "role": "neutral", "displayName": "Filo de Control", "canonical": "#8A8A85", "tonalRamp": ["#111111", "#2A2A2A", "#5E5E5A", "#8A8A85", "#B4B4AF", "#E7E7E4", "#F4F4F2", "#FFFFFF"] }
+      "accent": { "role": "primary", "displayName": "Naranja del Club", "canonical": "#F26A1B", "tonalRamp": ["#3E1704", "#702A08", "#A53E0B", "#D4540F", "#F26A1B", "#F68E55", "#FAB890", "#FFE0CC"] },
+      "accent-deep": { "role": "primary", "displayName": "Naranja Profundo", "canonical": "#C2410C", "tonalRamp": ["#2E1304", "#5A2307", "#8F2D04", "#C2410C", "#E0581F", "#EE8A57", "#F8BD9A", "#FDE5D6"] },
+      "accent-text": { "role": "primary", "displayName": "Naranja Quemado", "canonical": "#AD3906", "tonalRamp": ["#2E1103", "#531F04", "#8F2D04", "#AD3906", "#D4541B", "#E98A55", "#F6BE9B", "#FDE6D8"] },
+      "ink": { "role": "neutral", "displayName": "Tinta Cálida", "canonical": "#1F1410", "tonalRamp": ["#1F1410", "#33241D", "#5E4A40", "#8F7B6E", "#B8A598", "#D9C6BA", "#EBD7C6", "#FFF4EA"] },
+      "ink-soft": { "role": "neutral", "displayName": "Tinta Suave", "canonical": "#5E4A40", "tonalRamp": ["#1F1410", "#33241D", "#4A382F", "#5E4A40", "#7A665B", "#8F7B6E", "#B8A598", "#EBD7C6"] },
+      "peach-100": { "role": "neutral", "displayName": "Durazno", "canonical": "#FFE9D6", "tonalRamp": ["#8F7B6E", "#B8A598", "#D9C6BA", "#EBD7C6", "#FFD9BC", "#FFE9D6", "#FFF4EA", "#FFFFFF"] },
+      "line-strong": { "role": "neutral", "displayName": "Filo de Control", "canonical": "#8F7B6E", "tonalRamp": ["#3A2E27", "#5E4A40", "#75625A", "#8F7B6E", "#A8978B", "#C2B4A9", "#D9CCC2", "#EBD7C6"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Línea de estado de Inicio." },
-      "headline": { "displayName": "Headline", "purpose": "h1 de pantallas hijas." },
-      "stat": { "displayName": "Stat", "purpose": "Número de la racha." },
-      "title": { "displayName": "Title", "purpose": "Título de hoja." },
-      "section": { "displayName": "Section", "purpose": "Encabezado de sección." },
-      "body": { "displayName": "Body", "purpose": "Texto corrido y títulos de fila (600)." },
-      "label": { "displayName": "Label", "purpose": "Estados y marcas, 14px/600." }
+      "display": { "displayName": "Display", "purpose": "El estado de la cuenta en Inicio (Geist 700, 40px)." },
+      "figure-hero": { "displayName": "Figure hero", "purpose": "La racha y el monto grande, cifras tabulares (Geist 700, 44px)." },
+      "title": { "displayName": "Title", "purpose": "Título de pantalla (h1) y de hoja (Geist 700, 28px)." },
+      "heading": { "displayName": "Heading", "purpose": "Título de sección h2 y título de segundo orden en tinta suave (Geist 600, 18px)." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido y valor de campos (Geist 16px); ayudas a 14px." },
+      "label": { "displayName": "Label", "purpose": "Botones, etiquetas de campo, texto de la píldora (Geist 600/700, 15px)." },
+      "caption": { "displayName": "Caption", "purpose": "Texto de EstadoChip (Geist 600, 14px)." },
+      "micro": { "displayName": "Micro", "purpose": "Día de la semana de la tira de días y banner de demo (Geist 13px)." }
     },
     "shadows": [
-      { "name": "soft", "value": "0 1px 2px rgb(17 17 17 / 0.04), 0 10px 24px -14px rgb(17 17 17 / 0.14)", "purpose": "Superficies y botones primary/ink." },
-      { "name": "pill", "value": "0 2px 6px rgb(17 17 17 / 0.18), 0 16px 32px -10px rgb(17 17 17 / 0.38)", "purpose": "Barra píldora flotante." },
-      { "name": "sheet", "value": "0 -2px 8px rgb(17 17 17 / 0.06), 0 -20px 48px -16px rgb(17 17 17 / 0.28)", "purpose": "Hoja inferior." }
+      { "name": "soft", "value": "0 1px 2px rgb(31 20 16 / 0.05), 0 8px 20px -12px rgb(122 54 12 / 0.22)", "purpose": "Botón ink y cápsula activa de la barra." },
+      { "name": "glass", "value": "inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(122 54 12 / 0.05), 0 18px 36px -16px rgb(122 54 12 / 0.28)", "purpose": "Toda lámina de cristal." },
+      { "name": "pill", "value": "inset 0 1px 0 rgb(255 255 255 / 0.9), 0 4px 10px rgb(122 54 12 / 0.1), 0 20px 40px -14px rgb(122 54 12 / 0.38)", "purpose": "La barra píldora flotante." },
+      { "name": "sheet", "value": "inset 0 1px 0 rgb(255 255 255 / 0.9), 0 -2px 8px rgb(122 54 12 / 0.06), 0 -22px 48px -16px rgb(122 54 12 / 0.34)", "purpose": "Hojas inferiores, proyectada hacia arriba." },
+      { "name": "btn", "value": "inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(31 20 16 / 0.14), 0 10px 18px -8px rgb(173 57 6 / 0.55)", "purpose": "Botón principal y disco del QR." }
+    ],
+    "glass": [
+      { "name": "glass", "value": "background rgb(255 255 255 / 0.68); border 1px rgb(255 255 255 / 0.9); backdrop-filter blur(20px) saturate(1.4)", "purpose": "Lámina por defecto." },
+      { "name": "glass-strong", "value": "background rgb(255 255 255 / 0.9)", "purpose": "Hojas, barra y banner." },
+      { "name": "glass-peach", "value": "background rgb(255 233 214 / 0.72)", "purpose": "Cristal teñido de durazno." },
+      { "name": "glass-reduced", "value": "0.84 / 0.96 / 0.88 de opacidad y sin filtro", "purpose": "Con prefers-reduced-transparency o html[data-motion=reduced]." }
     ],
     "motion": [
       { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Única curva de entrada de la app." },
-      { "name": "duration-fast", "value": "160ms", "purpose": "Respuesta de controles." },
-      { "name": "duration-base", "value": "280ms", "purpose": "Etiqueta de la cápsula activa." },
-      { "name": "duration-sheet-in", "value": "440ms", "purpose": "Apertura de la hoja del QR." },
-      { "name": "duration-sheet-out", "value": "260ms", "purpose": "Cierre de la hoja." },
-      { "name": "duration-reveal", "value": "500ms", "purpose": "Entrada única por pantalla (Reveal)." },
-      { "name": "spring-capsule", "value": "spring stiffness 520, damping 40, mass 0.9", "purpose": "Cápsula de la barra; se desliza y frena sin rebotar." },
-      { "name": "reduced-motion", "value": "prefers-reduced-motion o html[data-motion=reduced] (cookie lq_motion): 0.01ms, reveal anulado, spinner exento", "purpose": "Cambios instantáneos con el mismo estado final." }
+      { "name": "reveal", "value": "0.5s, fundido + 8px", "purpose": "Entrada de bloques de pantalla (Reveal)." },
+      { "name": "glass-in", "value": "0.6s, fundido + 12px, escalonada, una vez", "purpose": "Entrada de cada lámina de cristal." },
+      { "name": "glow", "value": "0.5s, escala 0.8 a 1, 70ms entre días", "purpose": "Se encienden los días asistidos de izquierda a derecha." },
+      { "name": "spring-capsule", "value": "spring stiffness 520, damping 40, mass 0.9", "purpose": "Cápsula activa de la barra entre destinos." },
+      { "name": "sheet", "value": "0.44s entrada, 0.26s salida", "purpose": "Hojas inferiores." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion o html[data-motion=reduced]", "purpose": "Dos niveles con el mismo estado final; solo el spinner de carga sigue girando." }
     ],
     "breakpoints": [
-      { "name": "md", "value": "768px" },
-      { "name": "shell-max", "value": "480px" }
+      { "name": "column-max", "value": "480px" },
+      { "name": "base-viewport", "value": "390px (probado también a 320px)" }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Lámina de cristal",
+      "kind": "card",
+      "refersTo": "glass",
+      "description": "El único contenedor de contenido: blanco translúcido con desenfoque y filo blanco.",
+      "html": "<section class=\"ds-glass\"><h2 class=\"ds-glass-title\">Estás al día</h2><p class=\"ds-glass-copy\">Tu cuota de noviembre está paga.</p></section>",
+      "css": ".ds-glass { background: rgb(255 255 255 / 0.68); border: 1px solid rgb(255 255 255 / 0.9); border-radius: 24px; padding: 20px; color: #1F1410; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(122 54 12 / 0.05), 0 18px 36px -16px rgb(122 54 12 / 0.28); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); } .ds-glass-title { margin: 0 0 6px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; } .ds-glass-copy { margin: 0; font-size: 16px; line-height: 1.5; color: #5E4A40; }"
+    },
+    {
+      "name": "Botón primario",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Acción principal: naranja con tinta (6.2:1).",
+      "description": "La acción principal: pastilla naranja profundo con texto blanco.",
       "html": "<button class=\"ds-btn-primary\">Pagar lo que debo</button>",
-      "css": ".ds-btn-primary{background:#F26A1B;color:#111;font:600 15px/1 Geist,system-ui,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:999px;box-shadow:0 1px 2px rgb(17 17 17/.04),0 10px 24px -14px rgb(17 17 17/.14);transition:background-color .15s,transform .15s;cursor:pointer}.ds-btn-primary:hover{background:#E85F10}.ds-btn-primary:active{background:#DB560A;transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #111;outline-offset:2px}"
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #C2410C, #AD3906); color: #fff; font-weight: 600; font-size: 15px; line-height: 1; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(31 20 16 / 0.14), 0 10px 18px -8px rgb(173 57 6 / 0.55); transition: background-color 150ms, box-shadow 150ms, transform 150ms; } .ds-btn-primary:hover { background: linear-gradient(180deg, #AD3906, #8F2D04); } .ds-btn-primary:active { background: #8F2D04; box-shadow: none; transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #1F1410; outline-offset: 2px; }"
     },
     {
-      "name": "Quiet Button",
+      "name": "Botón quiet",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Acción secundaria: blanco con filo de control.",
-      "html": "<button class=\"ds-btn-quiet\">Cancelar</button>",
-      "css": ".ds-btn-quiet{background:#fff;color:#111;font:600 15px/1 Geist,system-ui,sans-serif;min-height:44px;padding:0 20px;border:1px solid #8A8A85;border-radius:999px;transition:background-color .15s,transform .15s;cursor:pointer}.ds-btn-quiet:hover,.ds-btn-quiet:active{background:#F4F4F2}.ds-btn-quiet:active{transform:scale(.98)}.ds-btn-quiet:focus-visible{outline:2px solid #111;outline-offset:2px}"
+      "description": "Acción secundaria: cristal con tinta.",
+      "html": "<button class=\"ds-btn-quiet\">Ver detalle</button>",
+      "css": ".ds-btn-quiet { min-height: 44px; padding: 0 20px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 999px; background: rgb(255 255 255 / 0.68); color: #1F1410; font-weight: 600; font-size: 15px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(122 54 12 / 0.05), 0 18px 36px -16px rgb(122 54 12 / 0.28); backdrop-filter: blur(20px) saturate(1.4); transition: background-color 150ms, transform 150ms; } .ds-btn-quiet:hover { background: rgb(255 255 255 / 0.8); } .ds-btn-quiet:active { background: #fff; transform: scale(0.98); } .ds-btn-quiet:focus-visible { outline: 2px solid #1F1410; outline-offset: 2px; }"
     },
     {
-      "name": "Field",
+      "name": "EstadoChip",
+      "kind": "chip",
+      "refersTo": "estado-chip",
+      "description": "Estado de cuenta en pastilla translúcida con ícono y texto en tinta; nunca verde ni rojo.",
+      "html": "<span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg><span>Debe $ 20.000</span></span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 999px; background: rgb(242 106 27 / 0.3); color: #1F1410; font-size: 14px; font-weight: 600; line-height: 1.25; } .ds-chip svg { flex-shrink: 0; }"
+    },
+    {
+      "name": "Tira de días",
+      "kind": "custom",
+      "refersTo": "day-chip",
+      "description": "Círculos de 40px con el día: asistido (durazno con tilde), hoy (anillo naranja) y sin clase.",
+      "html": "<ol class=\"ds-days\"><li><span class=\"ds-day-label\">Lun</span><span class=\"ds-day ds-day-on\">3<i class=\"ds-day-check\"></i></span></li><li><span class=\"ds-day-label\">Mié</span><span class=\"ds-day\">5</span></li><li><span class=\"ds-day-label ds-day-today\">Hoy</span><span class=\"ds-day ds-day-ring\">7</span></li></ol>",
+      "css": ".ds-days { display: flex; justify-content: space-between; gap: 4px; list-style: none; margin: 0; padding: 0; } .ds-days li { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; } .ds-day-label { font-size: 13px; font-weight: 500; line-height: 1; color: #5E4A40; } .ds-day-today { font-weight: 700; color: #1F1410; } .ds-day { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: rgb(255 255 255 / 0.6); color: #1F1410; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; } .ds-day-on { background: rgb(242 106 27 / 0.3); } .ds-day-ring { background: #fff; box-shadow: 0 0 0 2px #F26A1B; } .ds-day-check { position: absolute; top: -6px; right: -6px; width: 14px; height: 14px; border-radius: 999px; background: #AD3906; }"
+    },
+    {
+      "name": "Campo de texto",
       "kind": "input",
-      "refersTo": "field",
-      "description": "Campo con label visible, filo de control y ayuda permanente.",
-      "html": "<div><label class=\"ds-field-label\" for=\"ds-f\">Teléfono</label><input id=\"ds-f\" class=\"ds-field\" value=\"11 5555 0000\"><p class=\"ds-field-hint\">Con característica, sin 0 ni 15.</p></div>",
-      "css": ".ds-field-label{display:block;margin-bottom:6px;font:600 15px Geist,system-ui,sans-serif;color:#111}.ds-field{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border:1px solid #8A8A85;border-radius:16px;background:#fff;color:#111;font:400 16px Geist,system-ui,sans-serif}.ds-field:focus-visible{outline:2px solid #111;outline-offset:2px}.ds-field-hint{margin:6px 0 0;font:400 14px Geist,system-ui,sans-serif;color:#5E5E5A}"
+      "refersTo": "input",
+      "description": "Blanco translúcido con filo fuerte de control y radio de 20px.",
+      "html": "<label class=\"ds-field-label\" for=\"dni\">DNI</label><input class=\"ds-input\" id=\"dni\" placeholder=\"Sin puntos\" />",
+      "css": ".ds-field-label { display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700; color: #1F1410; } .ds-input { display: block; width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 16px; border: 1px solid #8F7B6E; border-radius: 20px; background: rgb(255 255 255 / 0.8); color: #1F1410; font: inherit; font-size: 16px; } .ds-input::placeholder { color: #5E4A40; opacity: 1; } .ds-input:focus-visible { outline: 2px solid #1F1410; outline-offset: 2px; }"
     },
     {
-      "name": "Surface List",
-      "kind": "card",
-      "refersTo": "surface",
-      "description": "Filas dentro de una sola superficie blanca, con estado por forma y palabra.",
-      "html": "<ul class=\"ds-list\"><li class=\"ds-row\"><span class=\"ds-avatar\">LE</span><span class=\"ds-row-main\"><b>Lucía</b><small>Sub 12 · vos</small></span><span class=\"ds-debe\"><i></i>Debe $20.000</span></li><li class=\"ds-row\"><span class=\"ds-avatar\">TE</span><span class=\"ds-row-main\"><b>Tomás</b><small>Sub 14</small></span><span class=\"ds-ok\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Al día</span></li></ul>",
-      "css": ".ds-list{list-style:none;margin:0;padding:0;overflow:hidden;background:#fff;border:1px solid #E7E7E4;border-radius:20px;box-shadow:0 1px 2px rgb(17 17 17/.04),0 10px 24px -14px rgb(17 17 17/.14);font-family:Geist,system-ui,sans-serif}.ds-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;box-sizing:border-box}.ds-row+.ds-row{border-top:1px solid #E7E7E4}.ds-avatar{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:#EFEFEC;color:#111;font:600 14px Geist,system-ui,sans-serif}.ds-row-main{flex:1;min-width:0}.ds-row-main b{display:block;font-weight:600;font-size:16px;color:#111}.ds-row-main small{display:block;font-size:14px;color:#5E5E5A}.ds-debe,.ds-ok{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Geist,system-ui,sans-serif}.ds-debe{color:#C2410C}.ds-debe i{width:8px;height:8px;border-radius:999px;background:#F26A1B}.ds-ok{color:#111}"
-    },
-    {
-      "name": "Pill Nav",
+      "name": "Barra píldora",
       "kind": "nav",
       "refersTo": "pill-nav",
-      "description": "Barra píldora grafito: Inicio activo en cápsula blanca, QR naranja al centro, Perfil inactivo.",
-      "html": "<nav class=\"ds-pill\" aria-label=\"Principal\"><a class=\"ds-pill-active\" href=\"#\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>Inicio</a><button class=\"ds-pill-qr\" aria-label=\"Mostrar mi QR de ingreso\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\"/><path d=\"M21 21v.01\"/><path d=\"M12 7v3a2 2 0 0 1-2 2H7\"/><path d=\"M3 12h.01\"/><path d=\"M12 3h.01\"/><path d=\"M12 16v.01\"/><path d=\"M16 12h1\"/><path d=\"M21 12v.01\"/><path d=\"M12 21v-1\"/></svg></button><a class=\"ds-pill-idle\" href=\"#\" aria-label=\"Perfil\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></svg></a></nav>",
-      "css": ".ds-pill{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;box-sizing:border-box;width:100%;max-width:360px;height:68px;padding:0 8px;border-radius:999px;background:#111;box-shadow:0 2px 6px rgb(17 17 17/.18),0 16px 32px -10px rgb(17 17 17/.38);font-family:Geist,system-ui,sans-serif}.ds-pill-active{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:#fff;color:#111;font:600 15px/1 Geist,system-ui,sans-serif;text-decoration:none}.ds-pill-idle{justify-self:end;display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:52px;border-radius:999px;color:#B4B4AF;text-decoration:none;transition:color .15s}.ds-pill-idle:hover{color:#fff}.ds-pill-qr{width:60px;height:60px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:#F26A1B;color:#111;box-shadow:0 2px 6px rgb(0 0 0/.35);cursor:pointer;transition:background-color .15s,transform .15s}.ds-pill-qr:hover{background:#FF7A2B}.ds-pill-qr:active{background:#E85F10;transform:scale(.95)}.ds-pill a:focus-visible,.ds-pill button:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+      "description": "Cristal fuerte flotante: Inicio activo en cápsula blanca, disco naranja del QR al centro, Perfil.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-active\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v10H3z\"/></svg>Inicio</span><button class=\"ds-nav-qr\" aria-label=\"Mostrar mi QR\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/></svg></button><svg class=\"ds-nav-idle\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-5 15-5 16 0\"/></svg></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; max-width: 360px; height: 68px; box-sizing: border-box; padding: 0 8px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 999px; background: rgb(255 255 255 / 0.9); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 4px 10px rgb(122 54 12 / 0.1), 0 20px 40px -14px rgb(122 54 12 / 0.38); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); color: #1F1410; } .ds-nav-active { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(31 20 16 / 0.05), 0 8px 20px -12px rgb(122 54 12 / 0.22); font-size: 15px; font-weight: 600; } .ds-nav-qr { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border: 0; border-radius: 999px; background: #F26A1B; color: #1F1410; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(31 20 16 / 0.14), 0 10px 18px -8px rgb(173 57 6 / 0.55); } .ds-nav-qr:focus-visible { outline: 2px solid #1F1410; outline-offset: 2px; } .ds-nav-idle { justify-self: end; margin-right: 14px; color: #5E4A40; }"
     },
     {
-      "name": "Streak Strip",
+      "name": "Aviso en línea",
       "kind": "custom",
-      "refersTo": "surface",
-      "description": "Últimas clases: círculo naranja con tilde si vino, vacío con filo de control si no.",
-      "html": "<ol class=\"ds-strip\"><li><span class=\"ds-dot ds-dot-on\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><em>3</em></li><li><span class=\"ds-dot\"></span><em>5</em></li><li><span class=\"ds-dot ds-dot-on\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><em>7</em></li></ol>",
-      "css": ".ds-strip{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:6px;font-family:Geist,system-ui,sans-serif}.ds-strip li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.ds-dot{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;border-radius:999px;border:1px solid #8A8A85;background:#fff}.ds-dot-on{background:#F26A1B;border-color:#F26A1B;color:#111}.ds-strip em{font-style:normal;font-weight:500;font-size:12px;color:#5E5E5A;font-variant-numeric:tabular-nums lining-nums}"
+      "refersTo": "inline-alert",
+      "description": "Aviso de formulario: tinta sobre durazno translúcido con ícono.",
+      "html": "<p class=\"ds-alert\" role=\"alert\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v5M12 16h.01\"/></svg><span>No pudimos guardar los cambios.</span></p>",
+      "css": ".ds-alert { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 16px; border: 1px solid rgb(255 255 255 / 0.7); border-radius: 20px; background: rgb(242 106 27 / 0.2); color: #1F1410; font-size: 15px; font-weight: 600; } .ds-alert svg { flex-shrink: 0; margin-top: 2px; color: #AD3906; }"
     }
   ],
   "narrative": {
-    "northStar": "El Tablero de la Puerta",
-    "overview": "La app se abre parado, al sol, con una mano, en la puerta de la cancha o en la calle: el socio viene a mostrar el QR o a saber si debe. El sistema es un tablero silencioso: una escala neutra (grafito sobre blanco roto) donde el único croma es el naranja del club, y se gasta solo donde algo pide un toque: la deuda, el QR, la acción principal. Se siente software serio, no gimnasio ni billetera de tarjetas de colores.\n\nLos estados no usan paleta: no hay verde ni rojo. \"Al día\" se dice con una tilde y peso, \"debés\" con el naranja y el monto, y cada estado lleva forma más palabra, nunca solo color. La información no depende de ninguna animación.",
+    "northStar": "Cristal tibio",
+    "overview": "La app vive sobre un campo de luz: un degradé fijo de blanco a duraznos con dos manchas naranjas tenues. Todo lo que se lee descansa sobre láminas de cristal esmerilado, blanco translúcido con desenfoque y filo blanco de 1px, de radios grandes. El naranja del club casi no se pinta: aparece en el disco del QR, en anillos, en tildes chicas y, como acción, en un único botón pastilla naranja profundo con texto blanco.\n\nEs una superficie de operación (mostrar el QR, saber si se debe), no una vitrina. Densidad baja: una lámina por idea, sin láminas dentro de láminas, un solo tipo de letra (Geist) y tinta cálida para todo el texto. El estado de cuenta se dice con ícono, texto y tono durazno; nunca con verde ni rojo.",
     "keyCharacteristics": [
-      "Un solo croma: el naranja del club, de relleno #F26A1B y de texto #C2410C.",
-      "Un único tema claro; no hay modo oscuro porque la app se lee al sol.",
-      "Estados por forma y palabra; ni verde ni rojo.",
-      "Superficie blanca con filo de 1px y sombra suave con offset, nunca halo.",
-      "Columna de 480px máximo, pensada desde 390px; la barra píldora flota sobre el contenido.",
-      "Movimiento corto, de una sola entrada por pantalla, con dos niveles de modo reducido."
+      "Un solo tema claro; no hay modo oscuro.",
+      "Cristal como único contenedor de contenido; el texto se mide contra el peor punto del campo detrás.",
+      "Naranja pleno solo en cosas chicas; el texto naranja usa el tono quemado.",
+      "Sombras suaves y tintadas de naranja oscuro, siempre con offset y blur.",
+      "Movimiento reducido en dos niveles y transparencia reducida: el estado final es idéntico."
     ],
     "rules": [
-      { "name": "The One Voice Rule", "body": "El naranja es la única voz con croma. Si una pantalla tiene más de un puñado de puntos naranjas, alguno sobra.", "section": "colors" },
-      { "name": "The Ink-On-Orange Rule", "body": "Sobre relleno naranja va tinta #111. Para texto naranja sobre blanco va #C2410C. Nunca texto blanco sobre #F26A1B, nunca texto #F26A1B sobre blanco.", "section": "colors" },
-      { "name": "The No Traffic Light Rule", "body": "No hay verde de \"bien\" ni rojo de \"mal\". Un estado nuevo se resuelve con forma, palabra y, a lo sumo, el naranja ya existente.", "section": "colors" },
-      { "name": "The Tabular Money Rule", "body": "Todo monto, DNI, fecha y contador va con numerales tabulares y de línea (num); los montos pasan siempre por Money, que además no parte línea.", "section": "typography" },
-      { "name": "The Weight Carries Rank Rule", "body": "No se agregan tamaños para jerarquizar: se sube el peso o se baja a ink-soft.", "section": "typography" },
-      { "name": "The No Halo Rule", "body": "Toda sombra lleva offset vertical y blur con spread negativo. Una sombra centrada y difusa alrededor del elemento no entra.", "section": "elevation" },
-      { "name": "The Surface Never Nests Rule", "body": "Una Surface no va adentro de otra; dentro de una superficie las filas se separan con filo, no con más tarjetas.", "section": "elevation" }
+      { "name": "The Small Orange Rule", "body": "El naranja pleno (accent) es relleno chico: disco, anillo, tinte. Una superficie grande en naranja pleno rompe el mundo.", "section": "colors" },
+      { "name": "The Burnt Text Rule", "body": "Todo texto naranja usa accent-text; accent con texto encima solo lleva tinta, nunca blanco ni naranja.", "section": "colors" },
+      { "name": "The Worst-Point Rule", "body": "Todo texto se mide contra el punto más oscuro detrás de él, no contra el blanco: el cristal deja pasar el campo.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Solo Geist. Una cara display o de rótulo distinta es un defecto, no un acento.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Montos, DNI, fechas y números de día van con num (tabulares, lining).", "section": "typography" },
+      { "name": "The No Nested Glass Rule", "body": "Una lámina no contiene otra lámina; dentro van filas con divisores finos o chips.", "section": "elevation" },
+      { "name": "The Soft Shadow Rule", "body": "Las sombras son suaves, con offset y blur, tintadas de naranja oscuro. Nunca duras ni de offset sin blur.", "section": "elevation" }
     ],
     "dos": [
-      "Do usar tinta #111 sobre el relleno naranja y #C2410C para texto naranja; son los pares medidos del sistema.",
-      "Do decir cada estado con forma y palabra (tilde, punto, signo más, ícono) además de color.",
-      "Do poner el filo line-strong (#8A8A85) a todo control que se toca, y line a divisores y superficies.",
-      "Do juntar filas en una sola SurfaceList con filo fino; una superficie por tema, no una tarjeta por ítem.",
-      "Do pasar montos por Money y usar num en cifras; los montos son centavos enteros.",
-      "Do dejar el último contenido con pb-nav para que la barra no tape nada.",
-      "Do usar ease-out exponencial para toda entrada, una por pantalla, y verificar que la pantalla funcione con el modo reducido encendido.",
-      "Do mantener target táctil de 44px o más y íconos de lucide con trazo de 1.75px."
+      "Do poner todo contenido sobre Cristal y todo texto en ink (o ink-soft para secundarios).",
+      "Do reservar el naranja pleno (#F26A1B) para disco, anillos y tintes; usar #AD3906 para texto naranja.",
+      "Do dar un solo botón principal por pantalla: cápsula naranja profunda con texto blanco.",
+      "Do decir cada estado con ícono lucide y texto, además del tono (EstadoChip, DayChip).",
+      "Do usar solo Geist; jerarquía por tamaño y peso, cifras con num.",
+      "Do respetar los dos niveles de movimiento reducido y prefers-reduced-transparency; ninguna información depende de una animación.",
+      "Do curvas cubic-bezier(0.16, 1, 0.3, 1) como única curva de entrada."
     ],
     "donts": [
-      "Don't usar verde, rojo ni una paleta por estado; el croma es del club.",
-      "Don't poner texto blanco sobre #F26A1B ni texto #F26A1B sobre blanco.",
-      "Don't hacer tarjetas de saldo con degradé, ni íconos dentro de círculos pastel, ni color por persona en el avatar.",
-      "Don't usar sombras de halo (centradas y difusas); toda sombra lleva offset y spread negativo.",
-      "Don't anidar una Surface dentro de otra.",
-      "Don't hacer depender información de una animación, ni animar con rebote, elásticos o curvas distintas del ease-out exponencial (la cápsula de la barra es la única con resorte).",
-      "Don't agregar un modo oscuro: la app se lee al sol.",
-      "Don't dejar que el spinner de carga se detenga con movimiento reducido."
+      "Don't usar verde ni rojo para estados; el único croma es el naranja.",
+      "Don't poner texto blanco sobre accent pleno, ni ink-soft sobre naranja pleno.",
+      "Don't anidar láminas de cristal ni apilar doble borde.",
+      "Don't usar franjas, puntos, orlas ni sellos rotados (el mundo de chapa abandonado).",
+      "Don't usar otra cara tipográfica ni grises fríos.",
+      "Don't usar sombras duras sin blur ni modo oscuro.",
+      "Don't bajar de 13px ni dejar un objetivo táctil de menos de 44px."
     ]
   }
 }

@@ -32,7 +32,7 @@ La app **propia del club**, atada a su padrón real y a su cuota: no una app gen
 
 - Se usa de parado, en la puerta de la cancha o en la calle, muchas veces al sol y con una mano. Conexión del celular; sin modo offline.
 - **Ingreso por invitación**: primer ingreso por un enlace de WhatsApp (`wa.me`) con token de vida corta (72 h) o por un QR que la Comisión muestra en la sede (15 min). Para volver a entrar si se cierra la sesión: código por email, o un enlace que la Comisión emite. Contraseña como alternativa opcional. La sesión no vence: solo la cierra "Cerrar sesión".
-- **Regla de pagos**: la suscripción se encarga de la cuota mensual; la deuda se cancela con pagos únicos (Mercado Pago o efectivo en el club); si no hay deuda, solo prevalece la suscripción y no se permite un pago manual. La suscripción no cancela la deuda anterior. Si un mes ya se pagó a mano, se reembolsa el débito automático de ese mes.
+- **Regla de pagos**: la suscripción se encarga de la cuota mensual; la deuda se cancela con pagos únicos (Mercado Pago o efectivo en el club). **El débito automático de la suscripción lo cobra Mobbex, no Mercado Pago** (Tomás, 2026-11-24); si no hay deuda, solo prevalece la suscripción y no se permite un pago manual. La suscripción no cancela la deuda anterior. Si un mes ya se pagó a mano, se reembolsa el débito automático de ese mes.
 - **Asistencia**: el QR lo genera la app y lo lee el panel del backoffice; marca el ingreso, la última asistencia y la clase. Cada categoría tiene horarios (por ejemplo lunes, miércoles y viernes a las 20:00) y de ahí salen las rachas. El QR es de vida corta y se renueva solo mientras la pantalla está abierta.
 - Datos de menores: la app nunca muestra ni guarda más de lo que el socio necesita ver, y nada de esto se loguea.
 
@@ -42,13 +42,13 @@ Alcance de la app (decidido, ver pipeline):
 
 - Registro por invitación e inicio de sesión persistente; pedido de acceso para quien no tiene invitación (pasa por Revisión en el backoffice).
 - Estado de cuenta propio y del grupo familiar, desagregado: al día, debe, saldo a favor.
-- Pago de deuda con Mercado Pago y suscripción al débito mensual (por socio, gestionados por el responsable del grupo).
+- Pago de deuda con Mercado Pago y suscripción al débito mensual **con Mobbex** (por socio, gestionados por el responsable del grupo).
 - QR de ingreso y vista amigable de los días que vino, con racha.
 - Cambio de algunos datos propios, contraseña y cerrar sesión.
 
 Navegación decidida por Tomás (2026-11-24): **tres destinos**, Inicio · QR · Perfil, con el QR al centro. Inicio contiene la racha y los días que vino, y las cuotas (estado de cuenta del socio y del grupo, pago de deuda), cada uno con su detalle. Perfil contiene los datos, las suscripciones, la contraseña y cerrar sesión.
 
-Pendientes que **no** se inventan: factura C ante ARCA (por ahora los pagos de Mercado Pago no emiten factura); la cuenta de Mercado Pago del club y las credenciales de prueba; qué horarios tiene cada categoría (los carga la Comisión); si la Comisión confirma el adicional de la app y los horarios; el escudo real del club (hoy hay un placeholder `NB`).
+Pendientes que **no** se inventan: factura C ante ARCA (por ahora los pagos de Mercado Pago no emiten factura); la cuenta de Mercado Pago del club y las credenciales de prueba; **la cuenta de Mobbex del club (todavía no existe) y sus credenciales de prueba**; qué horarios tiene cada categoría (los carga la Comisión); si la Comisión confirma el adicional de la app y los horarios; el escudo real del club (hoy hay un placeholder `NB`).
 
 Datos de muestra: mientras no esté la lógica (S3 en adelante), las pantallas se construyen con datos sintéticos, claramente falsos, detrás de una capa de datos que se reemplaza por las RPC `portal_*`.
 

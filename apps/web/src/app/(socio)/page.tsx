@@ -7,7 +7,7 @@ import { startDebtPaymentAction } from './cuotas/actions'
 import { isSampleDataEnabled } from './sample-data'
 
 export default async function InicioPage() {
-  // Solo desarrollo: la pantalla completa con deudas y rachas de muestra.
+  // Solo dev o demo: la pantalla completa con deudas y rachas de muestra.
   if (isSampleDataEnabled()) {
     const [profile, account] = await Promise.all([sampleData.getProfile(), sampleData.getAccount()])
     const entries = await Promise.all(

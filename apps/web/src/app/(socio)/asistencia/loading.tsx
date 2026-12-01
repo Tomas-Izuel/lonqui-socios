@@ -1,5 +1,5 @@
 import { ScreenSkeleton } from '@/views/estados/screen-skeleton'
 
 export default function AsistenciaLoading() {
-  return <ScreenSkeleton />
+  return <ScreenSkeleton screen="asistencia" />
 }

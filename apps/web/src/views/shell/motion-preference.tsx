@@ -10,7 +10,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react'
-import { cn } from '@/lib/cn'
 import { MOTION_COOKIE, MOTION_COOKIE_MAX_AGE, MOTION_COOKIE_REDUCED } from '@/lib/motion'
 
 interface MotionPreference {
@@ -86,50 +85,4 @@ export function useMotionPreference(): MotionPreference {
   const ctx = useContext(MotionPreferenceContext)
   if (!ctx) throw new Error('useMotionPreference necesita <MotionPreferenceProvider> arriba en el árbol.')
   return ctx
-}
-
-/**
- * Interruptor "Reducir animaciones" para Perfil. Es la fila entera la que se
- * toca (44px o más) y el estado se dice con texto, no solo con el color.
- */
-export function MotionToggle({ className }: { className?: string }) {
-  const { userReduced, systemReduced, setUserReduced } = useMotionPreference()
-
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={userReduced}
-      onClick={() => setUserReduced(!userReduced)}
-      className={cn(
-        'flex min-h-14 w-full items-center justify-between gap-4 rounded-card px-4 py-3 text-left transition-colors hover:bg-hover active:bg-hover',
-        className,
-      )}
-    >
-      <span className="min-w-0">
-        <span className="block text-base font-semibold text-ink">Reducir animaciones</span>
-        <span className="block text-sm text-ink-soft">
-          {systemReduced
-            ? 'Tu celular ya lo pide: la app lo respeta aunque esto esté apagado.'
-            : userReduced
-              ? 'Reducidas: la app casi no se mueve.'
-              : 'Activadas. Podés reducirlas para celulares lentos o si preferís que nada se mueva.'}
-        </span>
-      </span>
-      <span
-        aria-hidden="true"
-        className={cn(
-          'relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200',
-          userReduced ? 'bg-ink' : 'bg-[#8a8a85]',
-        )}
-      >
-        <span
-          className={cn(
-            'absolute left-1 top-1 size-6 rounded-full bg-white shadow-[0_1px_2px_rgb(17_17_17/0.3)] transition-transform duration-200 ease-(--ease-out-expo)',
-            userReduced && 'translate-x-6',
-          )}
-        />
-      </span>
-    </button>
-  )
 }

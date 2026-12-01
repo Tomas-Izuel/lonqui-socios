@@ -10,7 +10,7 @@ interface CheckboxFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 
 /**
  * Casilla de aceptación. La fila entera es el target (44px o más) y la tilde se dice con forma,
- * no con color: marcada es grafito con tilde blanca, igual que el interruptor de Perfil.
+ * no con color: vacía es cristal blanco con filo firme (3:1 o más) y marcada es naranja profundo con tilde blanca (5.2:1).
  */
 export function CheckboxField({ children, error, ...input }: CheckboxFieldProps) {
   const field = useFieldA11y(false, error)
@@ -24,7 +24,7 @@ export function CheckboxField({ children, error, ...input }: CheckboxFieldProps)
             {...field.control}
             type="checkbox"
             className={cn(
-              'peer size-6 cursor-pointer appearance-none rounded-md border bg-surface transition-colors checked:border-ink checked:bg-ink',
+              'peer size-6 cursor-pointer appearance-none rounded-md border bg-white/80 transition-colors checked:border-accent-deep checked:bg-accent-deep',
               field.borderClass,
             )}
           />

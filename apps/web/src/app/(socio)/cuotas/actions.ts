@@ -1,11 +1,13 @@
 'use server'
 
 import { sampleData } from '@lonqui/core'
+import { isDemoMode } from '@/lib/demo'
 
 /** Un grupo familiar no llega ni cerca; el tope frena listas armadas a mano. */
 const MAX_MEMBER_IDS = 20
 
-export type StartPaymentResult = { ok: true } | { ok: false }
+/** `reason: 'demo'`: en la demo pública el pago todavía no existe y la vista lo explica sin tono de error. */
+export type StartPaymentResult = { ok: true } | { ok: false; reason?: 'demo' }
 
 /**
  * Inicia el pago de la deuda de los integrantes elegidos.
@@ -15,6 +17,8 @@ export type StartPaymentResult = { ok: true } | { ok: false }
  */
 // TODO(S-pagos): reemplazar por la RPC real (crea la preferencia de Mercado Pago y devuelve su init_point).
 export async function startDebtPaymentAction(memberIds: string[]): Promise<StartPaymentResult> {
+  // Demo: no se cobra ni se simula un cobro; la vista muestra su aviso de que los pagos llegan pronto.
+  if (isDemoMode()) return { ok: false, reason: 'demo' }
   if (!Array.isArray(memberIds) || memberIds.length === 0 || memberIds.length > MAX_MEMBER_IDS || memberIds.some((id) => typeof id !== 'string')) {
     return { ok: false }
   }

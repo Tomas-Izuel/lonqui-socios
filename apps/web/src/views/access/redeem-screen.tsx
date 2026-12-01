@@ -3,8 +3,7 @@
 import { redeemInputSchema } from '@lonqui/core'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { ButtonLink } from '@/views/ui/button'
-import { Reveal } from '@/views/ui/reveal'
-import { AccessFrame, NoScriptNotice } from './access-frame'
+import { AccessFrame, AccessSheet, AccessTitle, NoScriptNotice } from './access-frame'
 import { RedeemBlocked } from './redeem-blocked'
 import { RedeemForm } from './redeem-form'
 
@@ -47,11 +46,13 @@ export function RedeemScreen() {
   if (!isClient) {
     return (
       <AccessFrame>
-        <div role="status" aria-busy="true" className="mt-8">
+        <div role="status" aria-busy="true">
           <span className="sr-only">Cargando</span>
-          <div aria-hidden="true" className="h-9 w-4/5 rounded-card bg-[#efefec]" />
-          <div aria-hidden="true" className="mt-4 h-5 w-3/5 rounded-card bg-[#efefec]" />
-          <div aria-hidden="true" className="mt-8 h-64 w-full rounded-card bg-[#efefec]" />
+          <AccessSheet>
+            <div aria-hidden="true" className="mx-auto h-8 w-4/5 rounded-card bg-peach-200" />
+            <div aria-hidden="true" className="mx-auto mt-4 h-5 w-3/5 rounded-card bg-peach-100" />
+            <div aria-hidden="true" className="mt-8 h-14 w-full rounded-full bg-peach-200" />
+          </AccessSheet>
         </div>
         <NoScriptNotice />
       </AccessFrame>
@@ -61,21 +62,19 @@ export function RedeemScreen() {
   if (current === null) {
     return (
       <AccessFrame>
-        <Reveal>
-          <section aria-labelledby="sin-invitacion" className="mt-8">
-            <h1 id="sin-invitacion" className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-              Necesitás una invitación
-            </h1>
-            <p className="mt-3 text-base text-ink-soft">
+        <AccessSheet>
+          <section aria-labelledby="sin-invitacion">
+            <AccessTitle id="sin-invitacion">Necesitás una invitación</AccessTitle>
+            <p className="mt-3 text-center text-base text-ink-soft">
               Para entrar a la app, la Comisión del club te manda un enlace por WhatsApp o te muestra un código QR en la
               sede. Abrilo desde este celular.
             </p>
-            <p className="mt-3 text-base text-ink-soft">Si ya tenés una invitación, abrí el enlace tal cual te llegó.</p>
+            <p className="mt-3 text-center text-base text-ink-soft">Si ya tenés una invitación, abrí el enlace tal cual te llegó.</p>
             <ButtonLink href="/pedir-acceso" size="lg" fullWidth className="mt-6">
               No tengo invitación
             </ButtonLink>
           </section>
-        </Reveal>
+        </AccessSheet>
       </AccessFrame>
     )
   }

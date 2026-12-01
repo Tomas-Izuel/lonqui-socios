@@ -99,12 +99,23 @@ function addDays(iso: string, delta: number): string {
   return new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10)
 }
 
+const CLASS_WEEKDAYS = [1, 3, 5]
+const isClassDay = (iso: string) => CLASS_WEEKDAYS.includes(new Date(`${iso}T00:00:00Z`).getUTCDay())
+
+/** "Mañana 20:00" / "Miércoles 20:00": sale de la misma grilla lun/mié/vie, así que coincide con el día que marca la tira. */
+function nextClassLabelFrom(today: string): string {
+  let offset = 1
+  while (!isClassDay(addDays(today, offset))) offset++
+  const weekday = new Intl.DateTimeFormat('es-AR', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${addDays(today, offset)}T00:00:00Z`))
+  return `${offset === 1 ? 'Mañana' : weekday.charAt(0).toUpperCase() + weekday.slice(1)} 20:00`
+}
+
 /** Lun/mié/vie hacia atrás desde hoy. `pattern` marca asistencia (true) o falta (false) de la más reciente a la más vieja. */
 function buildRecent(pattern: boolean[]): ClassDay[] {
   const out: ClassDay[] = []
   let cursor = addDays(TODAY, -1)
   for (const attended of pattern) {
-    while (![1, 3, 5].includes(new Date(`${cursor}T00:00:00Z`).getUTCDay())) cursor = addDays(cursor, -1)
+    while (!isClassDay(cursor)) cursor = addDays(cursor, -1)
     out.push({ date: cursor, scheduled: true, attended })
     cursor = addDays(cursor, -1)
   }
@@ -127,7 +138,7 @@ function attendanceFor(memberId: string, pattern: boolean[], best: number): Atte
     currentStreak: streakOf(recent),
     bestStreak: best,
     recent,
-    nextClassLabel: 'Mañana 20:00',
+    nextClassLabel: nextClassLabelFrom(TODAY),
   }
 }
 

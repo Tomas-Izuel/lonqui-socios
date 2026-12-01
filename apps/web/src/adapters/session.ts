@@ -1,6 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
-import { mapPortalMe, PortalMeShapeError, type PortalMe } from '@lonqui/core'
+import { mapPortalMe, PortalMeShapeError, sampleData, type PortalMe } from '@lonqui/core'
+import { isDemoMode } from '@/lib/demo'
 import { createSessionClient } from '@/lib/supabase/server'
 import { logError } from '@/server/log'
 
@@ -13,6 +14,7 @@ export { signOutAction } from './session.actions'
 
 /** Id del usuario de la sesión, con el JWT verificado (`getClaims`), no con la cookie sin validar. null si no hay sesión. */
 export async function getSessionUserId(): Promise<string | null> {
+  if (isDemoMode()) return 'demo' // sin Supabase: la cuenta de muestra es la única
   const supabase = await createSessionClient()
   const { data } = await supabase.auth.getClaims()
   return data?.claims.sub ?? null
@@ -27,6 +29,11 @@ const AUTH_ERROR_CODES = new Set(['42501', 'PGRST301', 'PGRST303'])
  * mandar a `/entrar` a alguien que sí tiene cuenta. Memoizado por pedido: layout y páginas comparten la llamada.
  */
 export const getPortalMe = cache(async (): Promise<PortalMe | null> => {
+  if (isDemoMode()) {
+    // Las pantallas de demo leen el grupo de `sampleData`; acá solo viaja la persona (Perfil), sin socios vinculados.
+    const profile = await sampleData.getProfile()
+    return { firstName: profile.firstName, lastName: profile.lastName, hasPassword: profile.hasPassword, hasVerifiedEmail: true, members: [] }
+  }
   const supabase = await createSessionClient()
   const { data, error } = await supabase.rpc('portal_me')
   if (error) {

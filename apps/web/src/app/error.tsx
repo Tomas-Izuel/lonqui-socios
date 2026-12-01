@@ -9,7 +9,7 @@ import { ErrorState } from '@/views/estados/error-state'
  */
 export default function RootError({ retry }: { error: Error & { digest?: string }; retry: () => void }) {
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-[480px] bg-ground md:border-x md:border-line">
+    <div className="mx-auto min-h-dvh w-full max-w-[480px] pb-[calc(var(--safe-bottom)+32px)]">
       <ErrorState onRetry={retry} />
     </div>
   )

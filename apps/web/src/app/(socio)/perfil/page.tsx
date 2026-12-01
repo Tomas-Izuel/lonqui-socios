@@ -8,7 +8,7 @@ export default async function PerfilPage() {
   const me = await getPortalMe()
   if (!me) redirect('/entrar')
 
-  // Las opciones de Perfil (datos, suscripciones, contraseña) aún leen datos de muestra: solo en desarrollo.
+  // Las opciones de Perfil (datos, suscripciones, contraseña) aún leen datos de muestra: solo en dev o demo.
   const sample = isSampleDataEnabled()
     ? await Promise.all([sampleData.getProfile(), sampleData.getAccount()]).then(([profile, account]) => ({ profile, account }))
     : undefined

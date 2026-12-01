@@ -3,6 +3,7 @@
 import { LogOut } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/views/ui/button'
+import { useIsDemo } from '@/views/shell/demo-context'
 import { Sheet } from '@/views/ui/sheet'
 import { SubmitButton } from './submit-button'
 
@@ -28,6 +29,8 @@ function entryMeans(hasPassword: boolean, hasVerifiedEmail: boolean): string {
 export function LogoutControl({ signOut, hasPassword, hasVerifiedEmail }: LogoutControlProps) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  // En la demo cerrar sesión solo vuelve al inicio: el aviso de cómo volver a entrar sería mentira.
+  const demo = useIsDemo()
 
   return (
     <>
@@ -44,10 +47,12 @@ export function LogoutControl({ signOut, hasPassword, hasVerifiedEmail }: Logout
         returnFocusRef={triggerRef}
       >
         <form action={signOut} className="pt-2">
-          <p className="text-base text-ink-soft">
-            Para volver a entrar vas a necesitar {entryMeans(hasPassword, hasVerifiedEmail)}.
-          </p>
-          <div className="mt-6 flex flex-col gap-3">
+          {demo ? null : (
+            <p className="text-base text-ink-soft">
+              Para volver a entrar vas a necesitar {entryMeans(hasPassword, hasVerifiedEmail)}.
+            </p>
+          )}
+          <div className={demo ? 'flex flex-col gap-3' : 'mt-6 flex flex-col gap-3'}>
             <SubmitButton variant="ink">Cerrar sesión</SubmitButton>
             <Button variant="quiet" size="lg" fullWidth onClick={() => setOpen(false)}>
               Cancelar

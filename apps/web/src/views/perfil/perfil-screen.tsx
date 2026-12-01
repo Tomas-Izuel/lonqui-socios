@@ -1,11 +1,14 @@
 import type { FamilyAccount, Profile } from '@lonqui/core'
 import { KeyRound, Repeat, UserRound, type LucideIcon } from 'lucide-react'
-import { MotionToggle } from '@/views/shell/motion-preference'
-import { Avatar } from '@/views/ui/avatar'
-import { initialsOf } from '@/views/ui/initials'
+import { Cristal } from '@/views/ui/cristal'
+import { Escudo } from '@/views/ui/escudo'
 import { Reveal } from '@/views/ui/reveal'
-import { Row, Surface, SurfaceList } from '@/views/ui/surface'
+import { ScreenHeader } from '@/views/ui/screen-header'
+import { SectionHeading } from '@/views/ui/section-heading'
+import { Row, SurfaceList } from '@/views/ui/surface'
 import { LogoutControl } from './logout-control'
+import { MotionSwitch } from './motion-switch'
+import { OptionIcon } from './option-icon'
 import { manageableMembers, summarizeSubscriptions } from './subscription-summary'
 
 interface PerfilScreenProps {
@@ -14,7 +17,7 @@ interface PerfilScreenProps {
   hasPassword: boolean
   hasVerifiedEmail: boolean
   /**
-   * Datos de muestra (solo desarrollo): N° de socio, categoría y las opciones que todavía leen
+   * Datos de muestra (solo dev o demo): N° de socio, categoría y las opciones que todavía leen
    * datos inventados. Con una cuenta real no llega, y Perfil muestra solo lo que ya es verdad.
    */
   sample?: { profile: Profile; account: FamilyAccount } | undefined
@@ -29,9 +32,9 @@ interface NavRow {
 }
 
 /**
- * Perfil (inicio de la sección). El nombre es el h1: es lo que el socio reconoce
- * como "mi perfil". Las opciones son filas dentro de una sola superficie, no una
- * grilla de tarjetas. Una sola entrada (`Reveal`) para todo el bloque.
+ * Perfil (inicio de la sección). Arriba la fila de título sobre el campo de luz; después una lámina héroe con el
+ * escudo (círculo blanco) y el nombre, y las opciones como filas dentro de UNA lámina de lista
+ * (no una grilla de tarjetas). La lámina héroe entra con su fundido; el resto aparece un escalón después.
  */
 export function PerfilScreen({ firstName, lastName, hasPassword, hasVerifiedEmail, sample, signOut }: PerfilScreenProps) {
   const rows: NavRow[] = sample
@@ -53,47 +56,51 @@ export function PerfilScreen({ firstName, lastName, hasPassword, hasVerifiedEmai
     : []
 
   return (
-    <Reveal>
-      <header className="flex items-center gap-4 px-5 pb-6 pt-[calc(var(--safe-top)+28px)]">
-        <Avatar initials={initialsOf(firstName, lastName)} size="lg" />
-        <div className="min-w-0">
-          <h1 className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-            {firstName} {lastName}
-          </h1>
-          {sample ? (
-            <p className="mt-1 text-[15px] text-ink-soft">
-              Socio <span className="num">N° {sample.profile.memberNumber}</span> · {sample.profile.categoryName}
-            </p>
+    <>
+      <ScreenHeader title="Perfil" />
+
+      <div className="space-y-6 px-5">
+        <Cristal variant="hero" aria-labelledby="perfil-nombre">
+          <div className="flex items-center gap-4">
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/80">
+              <Escudo size="md" />
+            </span>
+            <div className="min-w-0">
+              <p id="perfil-nombre" className="text-title text-balance break-words text-ink">
+                {firstName} {lastName}
+              </p>
+              <p className="mt-1 text-base font-medium text-ink-soft">
+                {sample ? (
+                  <>
+                    Socio <span className="num">N° {sample.profile.memberNumber}</span> · {sample.profile.categoryName}
+                  </>
+                ) : (
+                  'Club Naranja y Blanco'
+                )}
+              </p>
+            </div>
+          </div>
+        </Cristal>
+
+        <Reveal delay={120} className="space-y-6">
+          {rows.length > 0 ? (
+            <SurfaceList>
+              {rows.map(({ href, icon, title, description }) => (
+                <Row key={href} href={href} title={title} description={description} leading={<OptionIcon icon={icon} />} />
+              ))}
+            </SurfaceList>
           ) : null}
-        </div>
-      </header>
 
-      <div className="space-y-8 px-5">
-        {rows.length > 0 ? (
-          <SurfaceList>
-            {rows.map(({ href, icon: Icon, title, description }) => (
-              <Row
-                key={href}
-                href={href}
-                title={title}
-                description={description}
-                leading={<Icon aria-hidden="true" className="size-6 text-ink" strokeWidth={1.75} />}
-              />
-            ))}
-          </SurfaceList>
-        ) : null}
+          <section aria-labelledby="animaciones-titulo">
+            <SectionHeading id="animaciones-titulo">Animaciones</SectionHeading>
+            <Cristal variant="list" still>
+              <MotionSwitch />
+            </Cristal>
+          </section>
 
-        <section aria-labelledby="animaciones-titulo">
-          <h2 id="animaciones-titulo" className="mb-2 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
-            Animaciones
-          </h2>
-          <Surface padded={false} className="overflow-hidden">
-            <MotionToggle />
-          </Surface>
-        </section>
-
-        <LogoutControl signOut={signOut} hasPassword={hasPassword} hasVerifiedEmail={hasVerifiedEmail} />
+          <LogoutControl signOut={signOut} hasPassword={hasPassword} hasVerifiedEmail={hasVerifiedEmail} />
+        </Reveal>
       </div>
-    </Reveal>
+    </>
   )
 }

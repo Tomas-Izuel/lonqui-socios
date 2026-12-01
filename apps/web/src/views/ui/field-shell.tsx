@@ -22,10 +22,13 @@ export function useFieldA11y(hasHint: boolean, error: string | undefined) {
       'aria-invalid': error ? (true as const) : undefined,
       'aria-describedby': describedBy,
     },
-    /** El filo del control: el naranja quemado del error, o el filo fuerte del tema. */
-    borderClass: error ? 'border-accent-text' : 'border-line-strong',
+    /** El filo del control: el naranja quemado del error (doble filo, no solo color), o el filo fuerte del tema. */
+    borderClass: error ? 'border-accent-text ring-1 ring-accent-text' : 'border-line-strong',
   }
 }
+
+/** Cara común de los controles de texto: blanco translúcido con filo (el cristal se ve detrás), radio de control. */
+export const CONTROL_BASE = 'block w-full rounded-card border bg-white/80 text-base text-ink transition-colors'
 
 type FieldA11y = ReturnType<typeof useFieldA11y>
 
@@ -49,7 +52,7 @@ export function FieldMessages({ field, hint, error, tight = false }: FieldMessag
       {error ? (
         <p
           id={field.errorId}
-          className={`${tight ? 'mt-1' : 'mt-1.5'} flex items-start gap-1.5 text-sm font-medium text-accent-text`}
+          className={`${tight ? 'mt-1' : 'mt-1.5'} flex items-start gap-1.5 text-sm font-semibold text-accent-text`}
         >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
           <span>{error}</span>
@@ -69,7 +72,7 @@ interface FieldShellProps extends Omit<FieldMessagesProps, 'tight'> {
 export function FieldShell({ field, label, hint, error, children }: FieldShellProps) {
   return (
     <div>
-      <label htmlFor={field.id} className="mb-1.5 block text-[15px] font-semibold text-ink">
+      <label htmlFor={field.id} className="mb-1.5 block text-[15px] font-bold text-ink">
         {label}
       </label>
       {children}

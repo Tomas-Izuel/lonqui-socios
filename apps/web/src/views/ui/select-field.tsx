@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import type { ReactNode, SelectHTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
-import { FieldShell, useFieldA11y } from './field-shell'
+import { CONTROL_BASE, FieldShell, useFieldA11y } from './field-shell'
 
 interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id' | 'className'> {
   label: string
@@ -20,7 +20,8 @@ export function SelectField({ label, error, children, ...select }: SelectFieldPr
           {...select}
           {...field.control}
           className={cn(
-            'block min-h-12 w-full appearance-none rounded-2xl border bg-surface pl-4 pr-12 text-base text-ink',
+            CONTROL_BASE,
+            'min-h-12 appearance-none pl-4 pr-12',
             field.borderClass,
           )}
         >

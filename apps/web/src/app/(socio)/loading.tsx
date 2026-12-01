@@ -1,5 +1,5 @@
 import { ScreenSkeleton } from '@/views/estados/screen-skeleton'
 
 export default function InicioLoading() {
-  return <ScreenSkeleton withAction />
+  return <ScreenSkeleton screen="inicio" />
 }

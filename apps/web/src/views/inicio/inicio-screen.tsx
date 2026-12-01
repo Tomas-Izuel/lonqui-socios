@@ -1,16 +1,16 @@
 import type { Attendance, FamilyAccount, GroupMember } from '@lonqui/core'
-import { ArrowRight, Check } from 'lucide-react'
-import { PayDebt } from '@/views/pago/pay-debt'
+import { ArrowRight } from 'lucide-react'
+import { PayDebt, type StartPayment } from '@/views/pago/pay-debt'
 import { countLabel, toPayableDebts } from '@/views/pago/payable'
 import { Avatar } from '@/views/ui/avatar'
 import { ButtonLink } from '@/views/ui/button'
-import { Escudo } from '@/views/ui/escudo'
+import { Cristal } from '@/views/ui/cristal'
 import { Money } from '@/views/ui/money'
-import { Reveal } from '@/views/ui/reveal'
 import { SectionHeading } from '@/views/ui/section-heading'
-import { Row, Surface, SurfaceList } from '@/views/ui/surface'
+import { Row, SurfaceList } from '@/views/ui/surface'
 import { StatusMark } from '@/views/ui/status-mark'
-import { StreakStrip } from './streak-strip'
+import { EstadoCristal } from './estado-cristal'
+import { FlameBadge, NextClassLine, StreakMeter, StreakStrip } from './streak-strip'
 
 interface InicioScreenProps {
   firstName: string
@@ -19,10 +19,11 @@ interface InicioScreenProps {
   attendance: Record<string, Attendance>
   /** Solo el responsable del grupo paga por los demás; el resto paga lo suyo. */
   viewerIsGuardian: boolean
-  onStartPayment: (memberIds: string[]) => Promise<{ ok: boolean }>
+  onStartPayment: StartPayment
 }
 
-const STRIP_LENGTH = 8
+/** La hero entra sola; el resto de las láminas entra junto, un escalón después. */
+const FOLLOW_DELAY = 120
 
 export function InicioScreen({ firstName, account, attendance, viewerIsGuardian, onStartPayment }: InicioScreenProps) {
   const { members, totalDebtCents } = account
@@ -32,79 +33,57 @@ export function InicioScreen({ firstName, account, attendance, viewerIsGuardian,
   const selfAttendance = self ? attendance[self.id] : undefined
 
   return (
-    <div className="px-5 pt-[calc(var(--safe-top)+20px)]">
-      <Reveal>
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-base font-medium text-ink-soft">Hola, {firstName}</p>
-          <Escudo size="sm" />
-        </div>
-
-        <section aria-labelledby="estado" className="mt-8">
-          <h1
-            id="estado"
-            className="text-[40px] font-bold leading-[1.04] tracking-[-0.035em] text-ink"
-          >
-            {owes ? (
-              <>
-                Debés <Money cents={totalDebtCents} />
-              </>
-            ) : (
-              <>
-                <Check aria-hidden="true" className="mr-2 inline size-9 align-[-0.1em]" strokeWidth={2.25} />
-                Estás al día
-              </>
-            )}
-          </h1>
-          <p className="mt-3 text-base text-ink-soft">{statusDescription(members, owes)}</p>
-          {owes && debts.length > 0 ? (
-            <div className="mt-6">
-              <PayDebt debts={debts} triggerLabel="Pagar lo que debo" onStart={onStartPayment} />
-            </div>
-          ) : null}
-        </section>
-      </Reveal>
-
-      <Reveal delay={90} distance={10}>
-        <section aria-labelledby="grupo" className="mt-10">
-          <SectionHeading id="grupo">
-            {members.length > 1 ? 'Tu grupo familiar' : 'Tu cuenta'}
-          </SectionHeading>
-          {members.length === 0 ? (
-            <Surface>
-              <p className="text-base text-ink-soft">
-                Todavía no hay socios vinculados a tu cuenta. Cuando el club los vincule, los vas a ver acá.
-              </p>
-            </Surface>
+    <div className="flex flex-col gap-5 px-5 pt-[calc(var(--safe-top)+20px)]">
+      <EstadoCristal
+        firstName={firstName}
+        title={
+          owes ? (
+            <>
+              Debés <Money cents={totalDebtCents} />
+            </>
           ) : (
-            <SurfaceList>
-              {members.map((member) => (
-                <Row
-                  key={member.id}
-                  href={`/cuotas/${member.id}`}
-                  leading={<Avatar initials={member.initials} />}
-                  title={member.firstName}
-                  description={member.isSelf ? `${member.categoryName} · vos` : member.categoryName}
-                  trailing={
+            'Estás al día'
+          )
+        }
+        description={statusDescription(members, owes)}
+      >
+        {owes && debts.length > 0 ? <PayDebt debts={debts} triggerLabel="Pagar lo que debo" onStart={onStartPayment} /> : null}
+      </EstadoCristal>
+
+      <StreakCard attendance={selfAttendance} />
+
+      <section aria-labelledby="grupo" className="mt-2">
+        <SectionHeading id="grupo">{members.length > 1 ? 'Tu grupo' : 'Tu cuenta'}</SectionHeading>
+        {members.length === 0 ? (
+          <Cristal delay={FOLLOW_DELAY}>
+            <p className="text-base text-ink-soft">
+              Todavía no hay socios vinculados a tu cuenta. Cuando el club los vincule, los vas a ver acá.
+            </p>
+          </Cristal>
+        ) : (
+          <SurfaceList still={false} delay={FOLLOW_DELAY}>
+            {members.map((member) => (
+              <Row
+                key={member.id}
+                href={`/cuotas/${member.id}`}
+                leading={<Avatar initials={member.initials} />}
+                title={member.firstName}
+                // El chip va debajo del nombre y no a la derecha: "Saldo a favor $ 20.000" no le deja lugar al título en 320px.
+                description={
+                  <>
+                    <span className="block">{member.isSelf ? `${member.categoryName} · vos` : member.categoryName}</span>
                     <StatusMark
                       status={member.status}
                       amountCents={member.status === 'debe' ? member.debtCents : member.status === 'saldo_a_favor' ? member.creditCents : undefined}
+                      className="mt-1.5"
                     />
-                  }
-                />
-              ))}
-            </SurfaceList>
-          )}
-        </section>
-
-        <section aria-labelledby="racha" className="mt-10">
-          <SectionHeading id="racha">
-            Tu racha
-          </SectionHeading>
-          <Surface>
-            <StreakBody attendance={selfAttendance} />
-          </Surface>
-        </section>
-      </Reveal>
+                  </>
+                }
+              />
+            ))}
+          </SurfaceList>
+        )}
+      </section>
     </div>
   )
 }
@@ -124,43 +103,54 @@ function statusDescription(members: GroupMember[], owes: boolean): string {
   return `${cuotas} de ${debtors.length} integrantes del grupo.`
 }
 
-function StreakBody({ attendance }: { attendance: Attendance | undefined }) {
+/** La racha: ícono, cifra y mejor racha, la barra hacia la mejor y la tira de la semana. Sin título propio: la cifra lo es. */
+function StreakCard({ attendance }: { attendance: Attendance | undefined }) {
   if (!attendance || attendance.recent.length === 0) {
     return (
-      <p className="text-base text-ink-soft">
-        Todavía no hay clases registradas. Cuando vayas a la primera, empieza tu racha.
-      </p>
+      <Cristal aria-label="Tu racha" delay={FOLLOW_DELAY}>
+        <p className="text-base text-ink-soft">Todavía no hay clases registradas. Cuando vayas a la primera, empieza tu racha.</p>
+      </Cristal>
     )
   }
 
   const { currentStreak, bestStreak, nextClassLabel } = attendance
-  const days = attendance.recent.slice(0, STRIP_LENGTH).reverse()
 
   return (
-    <>
-      <p className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-        {currentStreak > 0 ? (
-          <>
-            <span className="num">{currentStreak}</span> {currentStreak === 1 ? 'clase seguida' : 'clases seguidas'}
-          </>
-        ) : (
-          'Tu racha arranca en la próxima clase'
-        )}
-      </p>
-      <p className="mt-1 text-sm text-ink-soft">
-        {bestStreak > 0 ? `Tu mejor racha fue de ${countLabel(bestStreak, 'clase', 'clases')}.` : 'Todavía no tenés una mejor racha.'}
-      </p>
-
-      <div className="mt-5">
-        <StreakStrip days={days} />
+    <Cristal aria-labelledby="racha" delay={FOLLOW_DELAY}>
+      <div className="flex items-center gap-3">
+        <FlameBadge />
+        <div className="min-w-0">
+          {currentStreak > 0 ? (
+            <h2 id="racha" className="flex flex-wrap items-baseline gap-x-2">
+              <span className="figure-hero">{currentStreak}</span>
+              <span className="text-heading">{currentStreak === 1 ? 'clase seguida' : 'clases seguidas'}</span>
+            </h2>
+          ) : (
+            <h2 id="racha" className="text-heading">
+              Tu racha arranca en la próxima clase
+            </h2>
+          )}
+          <p className="mt-1 text-sm text-ink-soft">
+            {bestStreak > 0 ? `Tu mejor racha fue de ${countLabel(bestStreak, 'clase', 'clases')}` : 'Todavía no tenés una mejor racha'}
+          </p>
+        </div>
       </div>
 
-      {nextClassLabel ? <p className="mt-5 text-sm text-ink-soft">Próxima clase: {nextClassLabel}</p> : null}
+      <div className="mt-4">
+        <StreakMeter current={currentStreak} best={bestStreak} />
+      </div>
 
-      <ButtonLink href="/asistencia" variant="link" className="mt-1 -ml-1">
-        Ver mis días
-        <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
-      </ButtonLink>
-    </>
+      <div className="mt-5">
+        <StreakStrip attendance={attendance} />
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4">
+        {nextClassLabel ? <NextClassLine label={nextClassLabel} /> : <span />}
+        <ButtonLink href="/asistencia" variant="link">
+          Ver mis días
+          <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
+        </ButtonLink>
+      </div>
+    </Cristal>
   )
 }

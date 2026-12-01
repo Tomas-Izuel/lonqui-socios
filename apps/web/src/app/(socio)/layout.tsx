@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { getPortalMe, getSessionUserId } from '@/adapters/session'
 import { AppShell } from '@/views/shell/app-shell'
 import { issueQrAction } from './actions'
+import { isDemoMode } from '@/lib/demo'
 import { isSampleDataEnabled } from './sample-data'
 
 /**
@@ -24,5 +25,9 @@ export default async function SocioLayout({ children }: { children: React.ReactN
       }))
     : undefined
 
-  return <AppShell qr={qr}>{children}</AppShell>
+  return (
+    <AppShell qr={qr} demo={isDemoMode()}>
+      {children}
+    </AppShell>
+  )
 }

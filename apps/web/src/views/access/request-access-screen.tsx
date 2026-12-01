@@ -12,7 +12,7 @@ import { SelectField } from '@/views/ui/select-field'
 import { Surface } from '@/views/ui/surface'
 import { TextAreaField } from '@/views/ui/textarea-field'
 import { FIRST_INVALID, useFocusAfterRender } from '@/views/ui/use-focus'
-import { AccessFrame, NoScriptNotice } from './access-frame'
+import { AccessFrame, AccessSheet, AccessTitle, NoScriptNotice } from './access-frame'
 import { submitAccessRequest, type AccessRequestOutcome } from './access-api'
 import { cleanDni, toFieldErrors } from './access-errors'
 import { TurnstileWidget } from './turnstile-widget'
@@ -158,23 +158,18 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
   if (done) {
     return (
       <AccessFrame>
-        <Reveal>
-          <section aria-labelledby="recibido" className="mt-8">
-            <h1
-              id="recibido"
-              ref={doneHeadingRef}
-              tabIndex={-1}
-              className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink outline-none"
-            >
-              <Check aria-hidden="true" className="mr-2 inline size-8 align-[-0.1em]" strokeWidth={2.25} />
+        <AccessSheet>
+          <section aria-labelledby="recibido">
+            <AccessTitle id="recibido" ref={doneHeadingRef} tabIndex={-1} className="outline-none">
+              <Check aria-hidden="true" className="mr-2 inline size-7 align-[-0.1em]" strokeWidth={2.25} />
               Recibimos tu pedido
-            </h1>
-            <p role="status" className="mt-3 text-base text-ink-soft">
+            </AccessTitle>
+            <p role="status" className="mt-3 text-center text-base text-ink-soft">
               La Comisión te va a escribir.
             </p>
-            <p className="mt-3 text-base text-ink-soft">No hace falta que hagas nada más. Ya podés cerrar esta pantalla.</p>
+            <p className="mt-3 text-center text-base text-ink-soft">No hace falta que hagas nada más. Ya podés cerrar esta pantalla.</p>
           </section>
-        </Reveal>
+        </AccessSheet>
       </AccessFrame>
     )
   }
@@ -185,17 +180,15 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
   return (
     <AccessFrame>
       <Reveal>
-        <h1 className="mt-8 text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">Pedí acceso</h1>
-        <p className="mt-3 text-base text-ink-soft">
+        <AccessTitle>Pedí acceso</AccessTitle>
+        <p className="mt-3 text-center text-base text-ink-soft">
           Si todavía no tenés una invitación, dejanos tus datos y la Comisión te escribe.
         </p>
         <NoScriptNotice />
 
         <form ref={formRef} method="post" noValidate onSubmit={onSubmit} className="mt-8 space-y-8">
           <section aria-labelledby="tus-datos">
-            <SectionHeading id="tus-datos">
-              Tus datos
-            </SectionHeading>
+            <SectionHeading id="tus-datos">Tus datos</SectionHeading>
             <Surface className="space-y-5">
               <Field
                 label="Nombre"
@@ -267,10 +260,8 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
           </section>
 
           <section aria-labelledby="a-quien">
-            <h2 id="a-quien" className="px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
-              A quién querés ver
-            </h2>
-            <p className="mb-3 mt-1 px-1 text-base text-ink-soft">
+            <SectionHeading id="a-quien">A quién querés ver</SectionHeading>
+            <p className="-mt-1 mb-3 text-base text-ink-soft">
               Vos, tus hijos o un menor a tu cargo. Sumá una persona por cada uno.
             </p>
             <Surface>
@@ -279,10 +270,10 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
                   const scope = `people.${index}`
                   const titleId = `persona-${person.key}`
                   return (
-                    <li key={person.key} className={index > 0 ? 'border-t border-line pt-6' : undefined}>
+                    <li key={person.key} className={index > 0 ? 'border-t border-line/70 pt-6' : undefined}>
                       <div role="group" aria-labelledby={titleId} className="space-y-5">
                         <div className="flex items-center justify-between gap-3">
-                          <h3 id={titleId} className="text-[15px] font-semibold text-ink">
+                          <h3 id={titleId} className="text-[15px] font-bold text-ink">
                             Persona <span className="num">{index + 1}</span>
                           </h3>
                           {people.length > 1 ? (
@@ -366,16 +357,12 @@ export function RequestAccessScreen({ turnstileSiteKey }: RequestAccessScreenPro
           </section>
 
           <section aria-labelledby="verificacion">
-            <SectionHeading id="verificacion">
-              Verificación
-            </SectionHeading>
+            <SectionHeading id="verificacion">Verificación</SectionHeading>
             <TurnstileWidget siteKey={turnstileSiteKey} onToken={setCaptchaToken} resetKey={captchaReset} />
           </section>
 
           <div>
-            {formError ? (
-              <InlineAlert className="mb-4">{formError}</InlineAlert>
-            ) : null}
+            {formError ? <InlineAlert className="mb-4">{formError}</InlineAlert> : null}
             <Button
               type="submit"
               size="lg"

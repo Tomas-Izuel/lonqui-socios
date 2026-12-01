@@ -17,10 +17,4 @@ export function formatPeriod(period: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
-/** Letra del día de la semana ('L','M','X','J','V','S','D') de un 'YYYY-MM-DD'. */
-export function weekdayLetter(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number) as [number, number, number]
-  return ['D', 'L', 'M', 'X', 'J', 'V', 'S'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()] ?? ''
-}
-
 export { TZ }

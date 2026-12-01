@@ -5,6 +5,7 @@ import { formatDayShort } from '@lonqui/core'
 import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { Button, ButtonLink } from '@/views/ui/button'
+import { InlineAlert } from '@/views/ui/inline-alert'
 import { Money } from '@/views/ui/money'
 import { FormMessage } from './form-message'
 import { IDLE_FORM_STATE, type FormAction } from './form-state'
@@ -21,23 +22,24 @@ interface SubscriptionSheetBodyProps {
 function DebtNotice({ member }: { member: GroupMember }) {
   if (member.debtCents <= 0) return null
   return (
-    <div className="rounded-2xl bg-ground px-4 py-3.5">
-      <p className="text-[15px] text-ink">
-        {member.firstName} debe <Money cents={member.debtCents} className="font-semibold text-accent-text" /> de cuotas
-        anteriores. La suscripción no las cubre: se pagan aparte.
-      </p>
-      <ButtonLink href={`/cuotas/${member.id}`} variant="link" className="mt-1 -ml-1">
+    // Nota fija (role "note"): no se anuncia sola al abrir la hoja.
+    <InlineAlert tone="info" role="note">
+      <span className="block">
+        {member.firstName} debe <Money cents={member.debtCents} /> de cuotas anteriores. La suscripción no las cubre: se
+        pagan aparte.
+      </span>
+      <ButtonLink href={`/cuotas/${member.id}`} variant="link" className="-ml-1 mt-1">
         Pagar la deuda de {member.firstName}
       </ButtonLink>
-    </div>
+    </InlineAlert>
   )
 }
 
 function SummaryRow({ label, valueClassName, children }: { label: string; valueClassName?: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+    <div className="flex items-baseline justify-between gap-4 py-3">
       <dt className="text-sm text-ink-soft">{label}</dt>
-      <dd className={cn('text-base font-semibold text-ink', valueClassName)}>{children}</dd>
+      <dd className={cn('text-base font-bold text-ink', valueClassName)}>{children}</dd>
     </div>
   )
 }
@@ -65,9 +67,9 @@ function SubscribeBody({ member, subscribe, onClose }: Omit<SubscriptionSheetBod
 
       <div>
         <p className="text-sm text-ink-soft">Cuota mensual</p>
-        <p className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-ink">
+        <p className="text-title text-ink">
           <Money cents={member.subscription.amountCents} />
-          <span className="ml-1.5 text-base font-medium tracking-normal text-ink-soft">por mes</span>
+          <span className="ml-1.5 text-base font-medium text-ink-soft">por mes</span>
         </p>
       </div>
 
@@ -80,7 +82,7 @@ function SubscribeBody({ member, subscribe, onClose }: Omit<SubscriptionSheetBod
       <FormMessage state={state} />
 
       <div className="space-y-2">
-        <SubmitButton>Suscribir con Mercado Pago</SubmitButton>
+        <SubmitButton>Activar débito automático</SubmitButton>
         <p className="text-center text-sm text-ink-soft">Podés cancelarla cuando quieras desde acá.</p>
       </div>
     </form>
@@ -105,7 +107,7 @@ function ManageBody({ member, cancel, onClose }: Omit<SubscriptionSheetBodyProps
     return (
       <form action={formAction} className="space-y-5 pt-4">
         <input type="hidden" name="memberId" value={member.id} />
-        <h3 ref={confirmHeading} tabIndex={-1} className="text-lg font-semibold tracking-[-0.02em] text-ink outline-none">
+        <h3 ref={confirmHeading} tabIndex={-1} className="text-heading text-ink outline-none">
           ¿Cancelar la suscripción de {member.firstName}?
         </h3>
         <p className="text-base text-ink-soft">
@@ -125,7 +127,7 @@ function ManageBody({ member, cancel, onClose }: Omit<SubscriptionSheetBodyProps
 
   return (
     <div className="space-y-5 pt-4">
-      <dl className="divide-y divide-line rounded-2xl border border-line">
+      <dl className="divide-y divide-line/70 border-y border-line/70">
         <SummaryRow label="Cuota mensual">
           <Money cents={subscription.amountCents} />
         </SummaryRow>

@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { FieldShell, useFieldA11y } from './field-shell'
+import { CONTROL_BASE, FieldShell, useFieldA11y } from './field-shell'
 
 interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id' | 'className'> {
   label: string
@@ -28,7 +28,8 @@ export function Field({ label, hint, error, trailing, ...input }: FieldProps) {
           {...input}
           {...field.control}
           className={cn(
-            'block min-h-12 w-full rounded-2xl border bg-surface px-4 text-base text-ink transition-colors read-only:bg-ground',
+            CONTROL_BASE,
+            'min-h-12 px-4 read-only:bg-peach-100',
             field.borderClass,
             trailing ? 'pr-14' : null,
           )}
