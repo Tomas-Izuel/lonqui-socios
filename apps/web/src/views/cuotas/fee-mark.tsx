@@ -1,39 +1,32 @@
 import type { FeeStatus } from '@lonqui/core'
-import { Check, CircleDashed, Repeat } from 'lucide-react'
+import { CircleDashed, Repeat } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { EstadoChip } from '@/views/ui/estado-chip'
 
 /*
- * Estado de una cuota, sin color nuevo y sin depender del color: cada estado
- * tiene su forma y su palabra. Debe usa el naranja quemado (#C2410C, 5.2:1).
+ * Estado de una cuota como chip (nunca verde ni rojo): pagada = durazno tenue con tilde,
+ * vencida = naranja cálido con alerta, "se debita" = el ícono de repetir (no debe nada, pero todavía no se
+ * cobró). Lo que aún no pasó ("próxima") no lleva chip: va como texto.
  */
 export function FeeMark({ status, className }: { status: FeeStatus; className?: string }) {
-  const base = 'inline-flex items-center gap-1.5 text-sm font-semibold leading-none'
-
   switch (status) {
     case 'pagada':
       return (
-        <span className={cn(base, 'text-ink', className)}>
-          <Check aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+        <EstadoChip estado="pagada" className={className}>
           Pagada
-        </span>
+        </EstadoChip>
       )
     case 'debita':
       return (
-        <span className={cn(base, 'text-ink', className)}>
-          <Repeat aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
+        <EstadoChip estado="pagada" icon={Repeat} className={className}>
           Se debita
-        </span>
+        </EstadoChip>
       )
     case 'debe':
-      return (
-        <span className={cn(base, 'text-accent-text', className)}>
-          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-accent" />
-          Debe
-        </span>
-      )
+      return <EstadoChip estado="vencida" className={className} />
     case 'futura':
       return (
-        <span className={cn(base, 'font-medium text-ink-soft', className)}>
+        <span className={cn('inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold leading-none text-ink-soft', className)}>
           <CircleDashed aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.75} />
           Próxima
         </span>

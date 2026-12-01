@@ -1,5 +1,6 @@
 'use server'
 
+import { DEMO_NOT_SAVED, isDemoMode } from '@/lib/demo'
 import type { FormState } from '@/views/perfil/form-state'
 import { PASSWORD_MIN_LENGTH } from '@lonqui/core'
 
@@ -37,6 +38,7 @@ export async function createPasswordAction(_previous: FormState, formData: FormD
     return { status: 'error', message: 'No pudimos crear la contraseña. Corregí lo marcado y probá de nuevo.', fieldErrors }
   }
 
+  if (isDemoMode()) return { status: 'info', message: DEMO_NOT_SAVED }
   await new Promise((resolve) => setTimeout(resolve, 700))
   return { status: 'success', message: 'Listo, creaste tu contraseña. Desde ahora podés entrar con ella o con un código.' }
 }
@@ -62,6 +64,7 @@ export async function changePasswordAction(_previous: FormState, formData: FormD
     return { status: 'error', message: 'No pudimos cambiar la contraseña. Corregí lo marcado y probá de nuevo.', fieldErrors }
   }
 
+  if (isDemoMode()) return { status: 'info', message: DEMO_NOT_SAVED }
   await new Promise((resolve) => setTimeout(resolve, 700))
   return { status: 'success', message: 'Listo, cambiaste tu contraseña.' }
 }

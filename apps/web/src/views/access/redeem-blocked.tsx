@@ -2,7 +2,7 @@
 
 import { REDEEM_MESSAGES, type RedeemStatus } from '@lonqui/core'
 import { useEffect, useRef } from 'react'
-import { Reveal } from '@/views/ui/reveal'
+import { AccessSheet, AccessTitle } from './access-frame'
 
 /** Estados en los que reintentar con el mismo enlace no sirve: la persona tiene que pedir otra cosa. */
 const BLOCKED_STATUSES = [
@@ -38,22 +38,20 @@ export function RedeemBlocked({ status }: { status: BlockedStatus }) {
   }, [])
 
   return (
-    <Reveal>
+    <AccessSheet>
       <section
         ref={ref}
         tabIndex={-1}
         role="alert"
         aria-labelledby="sin-ingreso"
-        className="mt-8 outline-none"
+        className="outline-none"
       >
-        <h1 id="sin-ingreso" className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-          No pudimos darte el ingreso
-        </h1>
-        <p className="mt-3 text-base text-ink-soft">{REDEEM_MESSAGES[status]}</p>
+        <AccessTitle id="sin-ingreso">No pudimos darte el ingreso</AccessTitle>
+        <p className="mt-3 text-center text-base text-ink-soft">{REDEEM_MESSAGES[status]}</p>
         {WAITS_FOR_NEW_LINK.includes(status) ? (
-          <p className="mt-3 text-base text-ink-soft">Cuando tengas el enlace nuevo, abrilo desde este celular.</p>
+          <p className="mt-3 text-center text-base text-ink-soft">Cuando tengas el enlace nuevo, abrilo desde este celular.</p>
         ) : null}
       </section>
-    </Reveal>
+    </AccessSheet>
   )
 }

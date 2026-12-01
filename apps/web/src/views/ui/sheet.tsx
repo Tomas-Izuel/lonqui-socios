@@ -5,6 +5,7 @@ import { X } from 'lucide-react'
 import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/cn'
+import { IconButton } from './icon-button'
 import { TRANSITION_SHEET_IN, TRANSITION_SHEET_OUT } from '@/lib/motion'
 
 const noopSubscribe = () => () => {}
@@ -33,7 +34,7 @@ interface SheetProps {
   /** Solo 'grow': origen vertical de la escala, como valor CSS. Por defecto, sobre la barra píldora. */
   growOriginY?: string
   closeLabel?: string
-  /** Clases extra del panel (por ejemplo `bg-white` o un `max-h`). */
+  /** Clases extra del panel (por ejemplo un `max-h`). */
   className?: string
   /**
    * Elemento al que vuelve el foco al cerrar. Safari iOS no enfoca un botón al tocarlo, así que
@@ -43,7 +44,8 @@ interface SheetProps {
 }
 
 /**
- * Hoja inferior genérica: diálogo modal con foco atrapado, Escape para cerrar,
+ * Hoja inferior genérica de cristal (blanco translúcido casi opaco, 0.9: lo que está detrás es el telón oscuro, así que
+ * el texto se mide contra eso): diálogo modal con foco atrapado, Escape para cerrar,
  * fondo bloqueado y foco devuelto a quien la abrió. El contenido solo existe
  * mientras está abierta, así que su estado interno se reinicia al cerrar.
  */
@@ -133,7 +135,7 @@ export function Sheet({
           animate={{ opacity: 1, transition: { duration: 0.2 } }}
           exit={{ opacity: 0, transition: { duration: 0.26 } }}
         >
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/45" onClick={onClose} />
+          <div aria-hidden="true" className="absolute inset-0 bg-ink/40" onClick={onClose} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-[480px]">
             <motion.div
               ref={panelRef}
@@ -146,24 +148,19 @@ export function Sheet({
               exit={{ ...hidden, transition: TRANSITION_SHEET_OUT }}
               style={variant === 'grow' ? { transformOrigin: `50% ${growOriginY}` } : undefined}
               className={cn(
-                'pointer-events-auto max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-sheet bg-surface px-5 pb-[calc(var(--safe-bottom)+24px)] pt-3 shadow-sheet outline-none',
+                'lq-glass lq-glass-strong pointer-events-auto flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-sheet border-b-0 shadow-sheet outline-none',
                 className,
               )}
             >
-              <div className="flex items-center justify-between gap-4">
-                <h2 id={titleId} className="text-xl font-semibold tracking-[-0.02em] text-ink">
-                  {title}
-                </h2>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label={closeLabel}
-                  className="-mr-3 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-hover active:bg-hover"
-                >
-                  <X aria-hidden="true" className="size-6" strokeWidth={1.75} />
-                </button>
+              <div className="overflow-y-auto overscroll-contain px-5 pb-[calc(var(--safe-bottom)+24px)] pt-5">
+                <div className="flex items-center justify-between gap-4">
+                  <h2 id={titleId} className="text-title text-ink">
+                    {title}
+                  </h2>
+                  <IconButton icon={X} label={closeLabel} onClick={onClose} />
+                </div>
+                {children}
               </div>
-              {children}
             </motion.div>
           </div>
         </motion.div>

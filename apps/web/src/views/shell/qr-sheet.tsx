@@ -1,6 +1,7 @@
 'use client'
 
 import type { QrToken } from '@lonqui/core'
+import { Sun } from 'lucide-react'
 import { useEffect, useState, type RefObject } from 'react'
 import { Button } from '@/views/ui/button'
 import { Sheet } from '@/views/ui/sheet'
@@ -41,7 +42,7 @@ export function QrSheet({ open, onClose, qr, returnFocusRef }: QrSheetProps) {
 function QrComingSoon({ onClose }: { onClose: () => void }) {
   return (
     <div className="pt-2">
-      <p className="text-lg font-semibold leading-snug text-ink">El QR llega muy pronto</p>
+      <p className="text-lg font-bold leading-snug text-ink">El QR llega muy pronto</p>
       <p className="mt-2 text-base text-ink-soft">
         Cuando esté listo, vas a mostrarlo desde acá para entrar al club.
       </p>
@@ -150,23 +151,24 @@ function QrContent({ issue, member }: { issue: () => Promise<QrToken>; member: Q
 
   return (
     <div className="flex flex-col items-center pt-2">
-      <div className="relative" style={{ width: QR_SIZE }}>
+      {/* Lámina blanca de contraste total: el QR nunca se apoya en una capa de color. */}
+      <div className="relative rounded-card border border-line bg-white p-1 shadow-glass" style={{ width: QR_SIZE }}>
         {snapshot ? (
           <QrCode value={snapshot.token} className={expired ? 'opacity-25' : undefined} />
         ) : (
-          <div className="flex aspect-square w-full items-center justify-center rounded-card bg-hover p-6 text-center text-base font-medium text-ink-soft">
+          <div className="flex aspect-square w-full items-center justify-center bg-white p-6 text-center text-base font-medium text-ink-soft">
             {failed ? 'No pudimos generar tu QR.' : 'Generando tu QR…'}
           </div>
         )}
         {expired && !failed ? (
-          <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-lg font-semibold text-ink">
+          <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-lg font-bold text-ink">
             Venció, renovando…
           </div>
         ) : null}
       </div>
 
       <div className="mt-5 text-center">
-        <p className="text-lg font-semibold leading-tight text-ink">{member.name}</p>
+        <p className="text-lg font-bold leading-tight text-ink">{member.name}</p>
         <p className="mt-0.5 text-sm text-ink-soft">
           Socio Nº <span className="num font-medium text-ink">{member.memberNumber}</span>
         </p>
@@ -174,7 +176,7 @@ function QrContent({ issue, member }: { issue: () => Promise<QrToken>; member: Q
 
       {snapshot && !expired ? (
         <div className="mt-5" style={{ width: QR_SIZE }}>
-          <div className="h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          <div className="h-1.5 overflow-hidden rounded-full bg-peach-100" aria-hidden="true">
             <div className="h-full origin-left bg-ink" style={{ transform: `scaleX(${fraction})` }} />
           </div>
           <p className="mt-2 flex items-baseline justify-between text-sm text-ink-soft">
@@ -184,10 +186,15 @@ function QrContent({ issue, member }: { issue: () => Promise<QrToken>; member: Q
         </div>
       ) : null}
 
+      <p className="mt-4 flex items-center gap-2 text-sm font-medium text-ink">
+        <Sun aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
+        Subí el brillo al máximo para que el lector te lea.
+      </p>
+
       {/* Los cambios de estado se anuncian una vez, no en cada tick. */}
-      <div role="status" className="mt-4 min-h-6 text-center text-sm">
+      <div role="status" className="mt-2 min-h-6 text-center text-sm">
         {failed ? (
-          <p className="text-accent-text font-medium">
+          <p className="font-semibold text-accent-text">
             {snapshot ? 'No pudimos renovarlo. Revisá tu conexión.' : 'Revisá tu conexión e intentá de nuevo.'}
           </p>
         ) : expired ? (

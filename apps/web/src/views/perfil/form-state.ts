@@ -1,7 +1,8 @@
 // Forma común del resultado de las Server Actions de Perfil. Vive en views/ (y no
 // en el `'use server'`) porque un archivo de acciones solo puede exportar funciones.
 
-export type FormStatus = 'idle' | 'success' | 'error'
+/** `info`: ni éxito ni error (hoy, la demo que no guarda nada). */
+export type FormStatus = 'idle' | 'success' | 'info' | 'error'
 
 export interface FormState {
   status: FormStatus

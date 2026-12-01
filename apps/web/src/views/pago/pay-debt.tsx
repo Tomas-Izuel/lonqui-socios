@@ -1,15 +1,19 @@
 'use client'
 
-import { Check, CircleAlert } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useId, useRef, useState, useTransition } from 'react'
 import { cn } from '@/lib/cn'
 import { DURATION, EASE_OUT_EXPO } from '@/lib/motion'
 import { Button } from '@/views/ui/button'
+import { InlineAlert } from '@/views/ui/inline-alert'
 import { Money } from '@/views/ui/money'
 import { Sheet } from '@/views/ui/sheet'
 import { useMotionPreference } from '@/views/shell/motion-preference'
 import { countLabel, joinMonths, type PayableDebt } from './payable'
+
+/** Lo que la vista necesita saber de la Server Action de pago; `reason: 'demo'` = la demo pública todavía no cobra. */
+export type StartPayment = (memberIds: string[]) => Promise<{ ok: boolean; reason?: 'demo' }>
 
 interface PayDebtProps {
   /** Deudas pagables. Sin deuda no hay botón ni hoja: la regla vive acá además de en el servidor. */
@@ -17,11 +21,11 @@ interface PayDebtProps {
   /** Texto del botón que abre la hoja. */
   triggerLabel: string
   /** Server Action: recibe ids de integrantes, nunca montos. */
-  onStart: (memberIds: string[]) => Promise<{ ok: boolean }>
+  onStart: StartPayment
   className?: string
 }
 
-/** Botón "Pagar" más la hoja con las deudas elegibles. */
+/** Botón "Pagar" más la hoja con las deudas elegibles. El botón vive sobre el cristal del estado. */
 export function PayDebt({ debts, triggerLabel, onStart, className }: PayDebtProps) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -69,7 +73,7 @@ function PayDebtContent({
   const { reduced } = useMotionPreference()
   const [selected, setSelected] = useState<Set<string>>(() => new Set(debts.map((debt) => debt.memberId)))
   const [phase, setPhase] = useState<Phase>('choosing')
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState<'error' | 'demo' | null>(null)
   const [pending, startTransition] = useTransition()
   const sentHeading = useRef<HTMLHeadingElement>(null)
 
@@ -81,7 +85,7 @@ function PayDebtContent({
   }, [phase])
 
   const toggle = (memberId: string) => {
-    setFailed(false)
+    setFailure(null)
     setSelected((prev) => {
       const next = new Set(prev)
       if (next.has(memberId)) next.delete(memberId)
@@ -91,14 +95,14 @@ function PayDebtContent({
   }
 
   const pay = () => {
-    setFailed(false)
+    setFailure(null)
     startTransition(async () => {
       try {
         const result = await onStart(chosen.map((debt) => debt.memberId))
         if (result.ok) setPhase('sent')
-        else setFailed(true)
+        else setFailure(result.reason === 'demo' ? 'demo' : 'error')
       } catch {
-        setFailed(true)
+        setFailure('error')
       }
     })
   }
@@ -109,13 +113,13 @@ function PayDebtContent({
         <h3
           ref={sentHeading}
           tabIndex={-1}
-          className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-ink outline-none"
+          className="text-title text-ink outline-none"
         >
           Listo, registramos tu pedido de pago.
         </h3>
         {/* TODO(S-pagos): cuando exista el init_point de Mercado Pago, acá va la redirección y el texto vuelve a hablar de ella. */}
         <p className="mt-3 text-base text-ink-soft">
-          Son <Money cents={totalCents} className="font-semibold text-ink" />. Cuando el pago se confirme,
+          Son <Money cents={totalCents} className="font-bold text-ink" />. Cuando el pago se confirme,
           las cuotas se actualizan solas.
         </p>
         <Button variant="quiet" size="lg" fullWidth className="mt-6" onClick={onDone}>
@@ -131,7 +135,7 @@ function PayDebtContent({
 
       <fieldset className="mt-4">
         <legend className="sr-only">Deudas a pagar</legend>
-        <ul className="divide-y divide-line border-y border-line">
+        <ul className="space-y-2">
           {debts.map((debt) => (
             <DebtOption
               key={debt.memberId}
@@ -143,33 +147,34 @@ function PayDebtContent({
         </ul>
       </fieldset>
 
-      <div className="mt-5 flex items-baseline justify-between gap-4">
-        <span className="text-base font-semibold text-ink">Total a pagar</span>
-        <span aria-live="polite" aria-atomic="true">
+      <div className="mt-5 border-t border-line/70 pt-4">
+        <p className="text-sm font-semibold text-ink-soft">Total a pagar</p>
+        <p aria-live="polite" aria-atomic="true" className="mt-1">
           <motion.span
             key={totalCents}
             initial={reduced ? false : { opacity: 0.35 }}
             animate={{ opacity: 1 }}
             transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
-            className="inline-block text-2xl font-bold tracking-[-0.02em] text-ink"
+            className="inline-block text-display text-ink"
           >
             <Money cents={totalCents} />
           </motion.span>
-        </span>
+        </p>
       </div>
 
-      {failed ? (
-        <p role="alert" className="mt-4 flex items-start gap-2 text-sm font-medium text-accent-text">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-          No pudimos iniciar el pago. Probá de nuevo.
-        </p>
+      {failure === 'error' ? <InlineAlert className="mt-4">No pudimos iniciar el pago. Probá de nuevo.</InlineAlert> : null}
+      {/* Demo: no es un error, es información. */}
+      {failure === 'demo' ? (
+        <InlineAlert tone="info" className="mt-4">
+          Los pagos llegan pronto. En esta demostración todavía no se puede pagar.
+        </InlineAlert>
       ) : null}
 
       <Button
         variant="primary"
         size="lg"
         fullWidth
-        className="mt-4"
+        className="mt-5"
         loading={pending}
         disabled={chosen.length === 0}
         onClick={pay}
@@ -188,7 +193,7 @@ function DebtOption({ debt, checked, onToggle }: { debt: PayableDebt; checked: b
 
   return (
     <li>
-      <label className="flex min-h-16 cursor-pointer items-center gap-3 py-3">
+      <label className="flex min-h-16 cursor-pointer items-center gap-3 rounded-card border border-white/80 bg-white/70 px-4 py-3 transition-colors hover:bg-white has-checked:bg-accent/20 has-checked:hover:bg-accent/25">
         <input
           type="checkbox"
           checked={checked}
@@ -199,15 +204,15 @@ function DebtOption({ debt, checked, onToggle }: { debt: PayableDebt; checked: b
         <span
           aria-hidden="true"
           className={cn(
-            'inline-flex size-7 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150',
+            'inline-flex size-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-150',
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
-            checked ? 'border-ink bg-ink text-white' : 'border-line-strong bg-surface text-transparent',
+            checked ? 'border-accent-text bg-accent-text text-white' : 'border-line-strong bg-white text-transparent',
           )}
         >
-          <Check className="size-4" strokeWidth={2.25} />
+          <Check className="size-4" strokeWidth={2.5} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-base font-semibold leading-snug text-ink">{debt.name}</span>
+          <span className="block text-base font-bold leading-snug text-ink">{debt.name}</span>
           <span className="block text-sm leading-snug text-ink-soft">
             {countLabel(debt.months.length, 'cuota', 'cuotas')}
             {debt.months.length > 0 ? `: ${joinMonths(debt.months)}` : ''}
@@ -218,7 +223,7 @@ function DebtOption({ debt, checked, onToggle }: { debt: PayableDebt; checked: b
             </span>
           ) : null}
         </span>
-        <Money cents={debt.amountCents} className="text-base font-semibold text-ink" />
+        <Money cents={debt.amountCents} className="text-base font-bold text-ink" />
       </label>
     </li>
   )

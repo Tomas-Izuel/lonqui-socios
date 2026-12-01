@@ -10,12 +10,13 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'sw
 export const metadata: Metadata = {
   title: 'Club Naranja y Blanco — Socios',
   description: 'La app de los socios del Club Naranja y Blanco: tu cuota, tu QR de ingreso y tus asistencias.',
+  robots: { index: false, follow: false },
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FAFAFA',
+  themeColor: '#FFFFFF',
   viewportFit: 'cover',
 }
 

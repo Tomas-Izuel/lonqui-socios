@@ -2,9 +2,10 @@
 
 import type { GroupMember } from '@lonqui/core'
 import { formatDayShort } from '@lonqui/core'
-import { Check } from 'lucide-react'
+import { CircleOff, Repeat } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Avatar } from '@/views/ui/avatar'
+import { EstadoChip } from '@/views/ui/estado-chip'
 import { Sheet } from '@/views/ui/sheet'
 import { Row, SurfaceList } from '@/views/ui/surface'
 import type { FormAction } from './form-state'
@@ -38,25 +39,25 @@ export function SubscriptionsList({ members, subscribe, cancel }: SubscriptionsL
             title={`${member.firstName} ${member.lastName}`}
             description={
               <>
-                <span className="block">
-                  {member.subscription.active
-                    ? member.subscription.nextChargeOn
-                      ? `Próximo débito: ${formatDayShort(member.subscription.nextChargeOn)}`
-                      : 'Suscripción activa'
-                    : 'Sin suscripción'}
-                </span>
-                {member.status === 'debe' ? (
-                  <StatusMark status="debe" amountCents={member.debtCents} className="mt-1" />
+                {member.subscription.active && member.subscription.nextChargeOn ? (
+                  <span className="block">Próximo débito: {formatDayShort(member.subscription.nextChargeOn)}</span>
                 ) : null}
-              </>
-            }
-            trailing={
-              member.subscription.active ? (
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-                  <Check aria-hidden="true" className="size-4" strokeWidth={2} />
-                  Activa
+                {/* Chips debajo del nombre, en una fila que baja entera si no entran (320px); cada chip es un bloque que no se parte. */}
+                <span className="mt-1.5 flex flex-wrap gap-1.5">
+                  {member.subscription.active ? (
+                    <EstadoChip estado="pagada" icon={Repeat} className="whitespace-nowrap">
+                      Activa
+                    </EstadoChip>
+                  ) : (
+                    <EstadoChip estado="neutral" icon={CircleOff} className="whitespace-nowrap">
+                      Sin suscripción
+                    </EstadoChip>
+                  )}
+                  {member.status === 'debe' ? (
+                    <StatusMark status="debe" amountCents={member.debtCents} className="whitespace-nowrap" />
+                  ) : null}
                 </span>
-              ) : undefined
+              </>
             }
             chevron
             onClick={(event) => {

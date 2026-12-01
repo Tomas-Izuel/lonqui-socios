@@ -10,8 +10,8 @@ interface QrCodeProps {
 }
 
 /**
- * QR como SVG propio. Siempre módulos #111 sobre blanco puro con zona de
- * silencio de 4 módulos, aunque el resto de la pantalla sea gris: es lo que
+ * QR como SVG propio. Siempre módulos de tinta (18:1) sobre blanco puro con zona de
+ * silencio de 4 módulos, aunque la capa de abajo sea de color: es lo que
  * mejor se lee con sol. Sin innerHTML: se dibuja desde la matriz de módulos.
  */
 export function QrCode({ value, className }: QrCodeProps) {
@@ -35,8 +35,8 @@ export function QrCode({ value, className }: QrCodeProps) {
       shapeRendering="crispEdges"
       className={cn('block aspect-square h-auto bg-white', className)}
     >
-      <rect x={-QUIET_ZONE} y={-QUIET_ZONE} width={total} height={total} fill="#ffffff" />
-      <path d={path} fill="#111111" />
+      <rect x={-QUIET_ZONE} y={-QUIET_ZONE} width={total} height={total} className="fill-white" />
+      <path d={path} className="fill-ink" />
     </svg>
   )
 }

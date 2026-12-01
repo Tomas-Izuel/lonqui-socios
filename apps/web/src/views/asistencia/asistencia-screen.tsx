@@ -1,17 +1,18 @@
 'use client'
 
 import { formatPeriod, type Attendance, type GroupMember } from '@lonqui/core'
-import { CalendarDays } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { DURATION, EASE_OUT_EXPO } from '@/lib/motion'
+import { FlameBadge, NextClassLine, StreakMeter } from '@/views/inicio/streak-strip'
 import { countLabel } from '@/views/pago/payable'
 import { useMotionPreference } from '@/views/shell/motion-preference'
+import { buttonStyles } from '@/views/ui/button'
+import { Cristal } from '@/views/ui/cristal'
 import { memberLabel } from '@/views/ui/member-label'
-import { Reveal } from '@/views/ui/reveal'
 import { ScreenHeader } from '@/views/ui/screen-header'
-import { Surface } from '@/views/ui/surface'
+import { SectionHeading } from '@/views/ui/section-heading'
 import { classState, MonthGrid } from './month-grid'
 
 interface AsistenciaScreenProps {
@@ -21,6 +22,9 @@ interface AsistenciaScreenProps {
   /** Hoy en zona argentina, 'YYYY-MM-DD'. */
   todayIso: string
 }
+
+/** La lámina de la racha entra sola; el mes entra un escalón después. */
+const FOLLOW_DELAY = 120
 
 export function AsistenciaScreen({ members, attendance, todayIso }: AsistenciaScreenProps) {
   const { reduced } = useMotionPreference()
@@ -36,139 +40,165 @@ export function AsistenciaScreen({ members, attendance, todayIso }: AsistenciaSc
     return (
       <>
         <ScreenHeader title="Mis días" backHref="/" />
-        <p className="px-5 text-base text-ink-soft">
-          Todavía no hay socios vinculados a tu cuenta. Cuando el club los vincule, vas a ver sus clases acá.
-        </p>
+        <div className="px-5">
+          <Cristal>
+            <p className="text-base text-ink-soft">
+              Todavía no hay socios vinculados a tu cuenta. Cuando el club los vincule, vas a ver sus clases acá.
+            </p>
+          </Cristal>
+        </div>
       </>
     )
   }
 
   const data = attendance[active.id]
+  const hasData = Boolean(data && data.recent.length > 0)
 
   return (
     <>
       <ScreenHeader title="Mis días" backHref="/" />
 
-      <div className="px-5">
-        <Reveal>
-          {members.length > 1 ? (
-            <fieldset className="-mx-5 mb-6 min-w-0">
-              <legend className="sr-only">Integrante</legend>
-              <div className="flex gap-2 overflow-x-auto px-5 pb-1">
-                {members.map((member) => {
-                  const checked = member.id === active.id
-                  return (
-                    <label key={member.id} className="shrink-0">
-                      <input
-                        type="radio"
-                        name={groupName}
-                        value={member.id}
-                        checked={checked}
-                        onChange={() => {
-                          setSwitched(true)
-                          setActiveId(member.id)
-                        }}
-                        className="peer sr-only"
-                      />
-                      <span
-                        className={cn(
-                          'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-5 text-[15px] font-semibold transition-colors duration-150',
-                          'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
-                          checked
-                            ? 'border-ink bg-ink text-white'
-                            : 'border-line-strong bg-surface text-ink hover:bg-hover',
-                        )}
-                      >
-                        {memberLabel(member)}
-                      </span>
-                    </label>
-                  )
-                })}
-              </div>
-            </fieldset>
-          ) : null}
+      <div className="flex flex-col gap-5 px-5">
+        {members.length > 1 ? (
+          <fieldset className="-mx-5 min-w-0">
+            <legend className="sr-only">Integrante</legend>
+            {/* El padding vertical deja lugar a la sombra y al foco, que el scroll horizontal recortaría. */}
+            <div className="flex gap-2 overflow-x-auto px-5 py-2">
+              {members.map((member) => {
+                const checked = member.id === active.id
+                return (
+                  <label key={member.id} className="shrink-0">
+                    <input
+                      type="radio"
+                      name={groupName}
+                      value={member.id}
+                      checked={checked}
+                      onChange={() => {
+                        setSwitched(true)
+                        setActiveId(member.id)
+                      }}
+                      className="peer sr-only"
+                    />
+                    <span
+                      className={cn(
+                        buttonStyles({ variant: checked ? 'primary' : 'quiet' }),
+                        // Sin desenfoque: el backdrop-filter dentro del scroller horizontal dibuja un rectángulo.
+                        !checked && 'backdrop-filter-none bg-white/70',
+                        'cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink',
+                      )}
+                    >
+                      {memberLabel(member)}
+                    </span>
+                  </label>
+                )
+              })}
+            </div>
+          </fieldset>
+        ) : null}
 
-          <motion.div
-            key={active.id}
-            initial={switched && !reduced ? { opacity: 0, y: 8 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
-          >
-            <MemberDays member={active} data={data} todayIso={todayIso} />
-          </motion.div>
-        </Reveal>
+        <Swap id={active.id} animate={switched && !reduced}>
+          <MemberStreak member={active} data={data} />
+        </Swap>
+
+        {hasData && data ? (
+          <Swap id={active.id} animate={switched && !reduced}>
+            <MemberMonth member={active} data={data} todayIso={todayIso} />
+          </Swap>
+        ) : null}
       </div>
     </>
   )
 }
 
-function MemberDays({ member, data, todayIso }: { member: GroupMember; data: Attendance | undefined; todayIso: string }) {
-  const month = todayIso.slice(0, 7)
-  const monthDays = (data?.recent ?? [])
-    .filter((day) => day.scheduled && day.date.startsWith(month))
-    .sort((a, b) => a.date.localeCompare(b.date))
-  const held = monthDays.filter((day) => classState(day, todayIso) !== 'proxima')
-  const came = held.filter((day) => day.attended).length
+/** El cross-fade es solo para el cambio de integrante: la primera vez ya está visible. */
+function Swap({ id, animate, children }: { id: string; animate: boolean; children: ReactNode }) {
+  return (
+    <motion.div
+      key={id}
+      initial={animate ? { opacity: 0, y: 8 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO }}
+    >
+      {children}
+    </motion.div>
+  )
+}
 
+/** La racha es el estado de esta pantalla: una frase en una línea (donde cabe), la mejor racha y la barra hacia ella. */
+function MemberStreak({ member, data }: { member: GroupMember; data: Attendance | undefined }) {
   const who = memberLabel(member)
 
   if (!data || data.recent.length === 0) {
     return (
-      <p className="text-base text-ink-soft">
-        {member.isSelf ? 'Todavía no hay clases registradas.' : `Todavía no hay clases registradas para ${member.firstName}.`}{' '}
-        Cuando haya una, la racha empieza a contar.
-      </p>
+      <Cristal>
+        <p className="text-base text-ink-soft">
+          {member.isSelf ? 'Todavía no hay clases registradas.' : `Todavía no hay clases registradas para ${member.firstName}.`}{' '}
+          Cuando haya una, la racha empieza a contar.
+        </p>
+      </Cristal>
     )
   }
 
-  return (
-    <div className="flex flex-col gap-10">
-      <section aria-labelledby="racha">
-        <h2 id="racha" className="sr-only">
-          Racha
-        </h2>
-        <p className="text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-          {data.currentStreak > 0 ? (
-            <>
-              {member.isSelf ? 'Venís con' : `${who} viene con`} <span className="num">{data.currentStreak}</span>{' '}
-              {data.currentStreak === 1 ? 'clase seguida' : 'clases seguidas'}
-            </>
-          ) : (
-            `${member.isSelf ? 'Tu' : 'La'} racha ${member.isSelf ? '' : `de ${who} `}arranca en la próxima clase`
-          )}
-        </p>
-        <p className="mt-2 text-base text-ink-soft">
-          {data.bestStreak > 0
-            ? `${member.isSelf ? 'Tu' : 'La'} mejor racha ${member.isSelf ? '' : `de ${who} `}fue de ${countLabel(data.bestStreak, 'clase', 'clases')}.`
-            : 'Todavía no hay una mejor racha para comparar.'}
-        </p>
-        <p className="mt-4 flex items-center gap-2 text-base text-ink">
-          <CalendarDays aria-hidden="true" className="size-5 shrink-0 text-ink-soft" strokeWidth={1.75} />
-          {data.nextClassLabel ? (
-            <span>
-              Próxima clase: <span className="font-semibold">{data.nextClassLabel}</span>
-            </span>
-          ) : (
-            <span className="text-ink-soft">Todavía no hay una próxima clase cargada.</span>
-          )}
-        </p>
-      </section>
+  const { currentStreak, bestStreak, nextClassLabel } = data
 
-      <section aria-labelledby="mes">
-        <h2 id="mes" className="mb-1 px-1 text-lg font-semibold tracking-[-0.02em] text-ink">
-          {formatPeriod(month)}
-        </h2>
-        <p className="mb-3 px-1 text-base text-ink-soft">
+  return (
+    <Cristal aria-labelledby="racha">
+      <div className="flex items-center gap-3">
+        <FlameBadge />
+        <div className="min-w-0">
+          <h2 id="racha" className="text-balance text-heading">
+            {currentStreak > 0
+              ? `${member.isSelf ? 'Venís con' : `${who} viene con`} ${countLabel(currentStreak, 'clase seguida', 'clases seguidas')}`
+              : `${member.isSelf ? 'Tu' : 'La'} racha ${member.isSelf ? '' : `de ${who} `}arranca en la próxima clase`}
+          </h2>
+          <p className="mt-1 text-sm text-ink-soft">
+            {bestStreak > 0
+              ? `${member.isSelf ? 'Tu' : 'La'} mejor racha ${member.isSelf ? '' : `de ${who} `}fue de ${countLabel(bestStreak, 'clase', 'clases')}`
+              : 'Todavía no hay una mejor racha para comparar'}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <StreakMeter current={currentStreak} best={bestStreak} />
+      </div>
+
+      <div className="mt-4">
+        {nextClassLabel ? (
+          <NextClassLine label={nextClassLabel} />
+        ) : (
+          <p className="text-sm text-ink-soft">Todavía no hay una próxima clase cargada.</p>
+        )}
+      </div>
+    </Cristal>
+  )
+}
+
+function MemberMonth({ member, data, todayIso }: { member: GroupMember; data: Attendance; todayIso: string }) {
+  const month = todayIso.slice(0, 7)
+  const monthDays = data.recent
+    .filter((day) => day.scheduled && day.date.startsWith(month))
+    .sort((a, b) => a.date.localeCompare(b.date))
+  const held = monthDays.filter((day) => classState(day, todayIso) !== 'proxima')
+  const came = held.filter((day) => day.attended).length
+  const who = memberLabel(member)
+
+  return (
+    <section aria-labelledby="mes" className="mt-2">
+      <SectionHeading id="mes">{formatPeriod(month)}</SectionHeading>
+      <Cristal delay={FOLLOW_DELAY}>
+        <p className="mb-5 text-base text-ink-soft">
           {held.length === 0
             ? 'Este mes todavía no hubo clases.'
             : `${member.isSelf ? 'Viniste' : `${who} vino`} a ${came} de ${countLabel(held.length, 'clase', 'clases')} este mes.`}
         </p>
         {monthDays.length > 0 ? (
-          <Surface>
+          <>
             <MonthGrid days={monthDays} todayIso={todayIso} />
-          </Surface>
+            <p className="mt-5 text-sm text-ink-soft">Con tilde, vino. Con reloj, próxima clase. Con anillo, hoy. Vacío, no vino.</p>
+          </>
         ) : null}
-      </section>
-    </div>
+      </Cristal>
+    </section>
   )
 }

@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isDemoMode } from '@/lib/demo'
 import { publicConfig } from '@/lib/supabase/config'
 import { hardenCookieOptions, SESSION_COOKIE_NAME } from '@/lib/supabase/cookies'
 
@@ -8,6 +9,18 @@ import { hardenCookieOptions, SESSION_COOKIE_NAME } from '@/lib/supabase/cookies
  * sin redirecciones: quién puede ver qué lo deciden cada página y Postgres (RLS), no este archivo.
  */
 export async function proxy(request: NextRequest) {
+  // Demo: sin Supabase ni sesión. El ingreso no existe, así que /entrar y /pedir-acceso vuelven al inicio.
+  if (isDemoMode()) {
+    const { pathname } = request.nextUrl
+    if (pathname.startsWith('/entrar') || pathname.startsWith('/pedir-acceso')) {
+      const home = request.nextUrl.clone()
+      home.pathname = '/'
+      home.search = ''
+      return NextResponse.redirect(home)
+    }
+    return NextResponse.next()
+  }
+
   let response = NextResponse.next({ request })
   const { url, publishableKey } = publicConfig()
 

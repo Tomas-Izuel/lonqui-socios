@@ -19,7 +19,7 @@ export function ContrasenaScreen({ profile, createPassword, changePassword }: Co
     <>
       <ScreenHeader title={has ? 'Cambiar contraseña' : 'Crear contraseña'} backHref="/perfil" />
       <Reveal className="space-y-5 px-5">
-        <p className="px-1 text-base text-ink-soft">
+        <p className="text-base text-ink-soft">
           {has
             ? 'Con tu contraseña o con un código por email, como prefieras. Tu sesión no se cierra sola.'
             : 'Es opcional. Siempre podés entrar con un código que te llega por email, y tu sesión no se cierra sola. Con una contraseña entrás sin esperar el código.'}

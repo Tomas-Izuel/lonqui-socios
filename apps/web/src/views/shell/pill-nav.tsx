@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { DURATION, EASE_OUT_EXPO, SPRING_CAPSULE } from '@/lib/motion'
+import { SPRING_CAPSULE } from '@/lib/motion'
 import { QrSheet, type QrMember } from './qr-sheet'
 
 interface Destination {
@@ -39,9 +39,10 @@ interface PillNavProps {
 }
 
 /**
- * Barra píldora flotante: Inicio · QR · Perfil. El QR no navega: abre la hoja de
- * ingreso desde cualquier pantalla. Va anclada al ancho de la columna del shell,
- * no al del viewport.
+ * Barra píldora flotante de cristal: Inicio · QR · Perfil. Íconos lucide en círculos de 52px; el activo es un círculo
+ * blanco (la cápsula) que se estira con su etiqueta; el QR central es un disco naranja sin texto (ícono de tinta,
+ * 5.88:1). Íconos inactivos en tinta suave (7.2:1 sobre el cristal en su peor punto). El QR no navega: abre la hoja
+ * de ingreso desde cualquier pantalla. Va anclada al ancho de la columna del shell, no al del viewport.
  */
 export function PillNav({ qr }: PillNavProps) {
   const pathname = usePathname()
@@ -54,7 +55,7 @@ export function PillNav({ qr }: PillNavProps) {
         <div className="mx-auto flex w-full max-w-[480px] justify-center px-4 pb-[calc(var(--nav-gap)+var(--safe-bottom))]">
           <nav
             aria-label="Principal"
-            className="on-dark pointer-events-auto grid h-(--nav-height) w-full max-w-[360px] grid-cols-[1fr_auto_1fr] items-center rounded-full bg-graphite px-2 shadow-pill"
+            className="lq-glass lq-glass-strong pointer-events-auto grid h-(--nav-height) w-full max-w-[360px] grid-cols-[1fr_auto_1fr] items-center rounded-full px-2 shadow-pill"
           >
             <NavLink destination={HOME} active={HOME.isActive(pathname)} className="justify-self-start" />
 
@@ -65,7 +66,7 @@ export function PillNav({ qr }: PillNavProps) {
               aria-label="Mostrar mi QR de ingreso"
               aria-haspopup="dialog"
               aria-expanded={qrOpen}
-              className="inline-flex size-15 items-center justify-center rounded-full bg-accent text-ink shadow-[0_2px_6px_rgb(0_0_0/0.35)] transition-[background-color,transform] duration-150 hover:bg-[#ff7a2b] active:scale-95 active:bg-[#e85f10]"
+              className="inline-flex size-15 items-center justify-center rounded-full bg-accent text-ink shadow-btn transition-[filter,transform] duration-150 hover:brightness-105 active:scale-95 active:brightness-95"
             >
               <QrCode aria-hidden="true" className="size-7" strokeWidth={1.75} />
             </button>
@@ -90,7 +91,7 @@ function NavLink({ destination, active, className }: { destination: Destination;
       aria-label={label}
       className={cn(
         'relative inline-flex h-13 min-w-13 items-center justify-center rounded-full transition-colors duration-150 active:scale-95',
-        active ? 'gap-2 pl-4 pr-5 text-ink' : 'text-graphite-soft hover:text-white',
+        active ? 'gap-2 pl-4 pr-5 text-ink' : 'text-ink-soft hover:bg-white/60 hover:text-ink',
         className,
       )}
     >
@@ -100,21 +101,15 @@ function NavLink({ destination, active, className }: { destination: Destination;
           layoutId="nav-capsule"
           transition={SPRING_CAPSULE}
           style={{ borderRadius: 999 }}
-          className="absolute inset-0 bg-white"
+          className="absolute inset-0 bg-white shadow-soft"
         />
       ) : null}
       <motion.span layout="position" transition={SPRING_CAPSULE} className="relative flex">
         <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
       </motion.span>
       {active ? (
-        <motion.span
-          initial={{ opacity: 0, x: -4 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: DURATION.base, ease: EASE_OUT_EXPO, delay: 0.06 }}
-          className="relative text-[15px] font-semibold leading-none"
-        >
-          {label}
-        </motion.span>
+        // Sin entrada animada: el SSR la dejaría invisible hasta hidratar. La cápsula que se desliza ya marca el cambio.
+        <span className="relative text-[15px] font-semibold leading-none">{label}</span>
       ) : null}
     </Link>
   )

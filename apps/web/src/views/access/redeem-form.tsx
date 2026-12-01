@@ -7,9 +7,8 @@ import { Button } from '@/views/ui/button'
 import { CheckboxField } from '@/views/ui/checkbox-field'
 import { Field } from '@/views/ui/field'
 import { InlineAlert } from '@/views/ui/inline-alert'
-import { Reveal } from '@/views/ui/reveal'
-import { Surface } from '@/views/ui/surface'
 import { FIRST_INVALID, STAGE_HEADING, useFocusAfterRender } from '@/views/ui/use-focus'
+import { AccessSheet, AccessTitle } from './access-frame'
 import { redeemInvitation } from './access-api'
 import { cleanDni, toFieldErrors } from './access-errors'
 import { isBlockedStatus, RedeemBlocked, type BlockedStatus } from './redeem-blocked'
@@ -236,9 +235,7 @@ export function RedeemForm({ token }: RedeemFormProps) {
         checkDniField
       )}
 
-      {formError ? (
-        <InlineAlert>{formError}</InlineAlert>
-      ) : null}
+      {formError ? <InlineAlert>{formError}</InlineAlert> : null}
 
       <Button type="submit" size="lg" fullWidth loading={pending}>
         {showDetails ? 'Empezar' : 'Continuar'}
@@ -252,21 +249,17 @@ export function RedeemForm({ token }: RedeemFormProps) {
   )
 
   return (
-    <Reveal>
+    <AccessSheet>
       <div ref={stageRef}>
-        <h1
-          tabIndex={-1}
-          data-stage-heading=""
-          className="mt-8 text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-ink outline-none"
-        >
+        <AccessTitle tabIndex={-1} data-stage-heading="" className="outline-none">
           Te damos la bienvenida
-        </h1>
-        <p className="mt-3 text-base text-ink-soft">
+        </AccessTitle>
+        <p className="mt-3 text-center text-base text-ink-soft">
           {showDetails ? 'Completá tus datos para empezar. Lo hacés una sola vez.' : 'Tocá continuar para entrar al club.'}
         </p>
 
-        {showDetails || needsCheckDni ? <Surface className="mt-8">{form}</Surface> : <div className="mt-8">{form}</div>}
+        <div className="mt-8">{form}</div>
       </div>
-    </Reveal>
+    </AccessSheet>
   )
 }

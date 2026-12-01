@@ -1,4 +1,5 @@
 import 'server-only'
+import { isDemoMode } from '@/lib/demo'
 import { jsonNoStore } from './http'
 
 /**
@@ -12,6 +13,8 @@ import { jsonNoStore } from './http'
  *   usuario sin origen (`none`). Los clientes sin navegador (Expo, curl) no lo mandan y pasan.
  */
 export function guardJsonPost(request: Request): Response | null {
+  // Demo: no hay ingreso ni base. Las dos rutas de /api/v1/access no existen.
+  if (isDemoMode()) return jsonNoStore({ error: 'not_found' }, 404)
   const site = request.headers.get('sec-fetch-site')
   if (site && site !== 'same-origin' && site !== 'none') {
     return jsonNoStore({ error: 'forbidden' }, 403)

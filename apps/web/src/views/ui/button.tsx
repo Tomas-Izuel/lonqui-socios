@@ -14,29 +14,31 @@ interface StyleOptions {
 }
 
 /*
- * Contraste medido (WCAG): texto grafito #111 sobre naranja #F26A1B = 6.2:1;
- * blanco sobre ese mismo naranja daría 3.1:1 y no pasa AA para texto. Por eso
- * el botón primario lleva tinta, no blanco. Hover #E85F10 = 5.5:1, active
- * #DB560A = 4.8:1: los tres estados quedan sobre 4.5:1.
+ * Contraste medido (WCAG): el botón principal es una pastilla naranja profundo con texto BLANCO. El degradé va de
+ * #C2410C (5.18:1, su punto más claro) a #AD3906 (6.24:1); hover #AD3906 a #8F2D04 (8.25:1) y active #8F2D04 plano:
+ * todos los estados quedan sobre 4.5:1 en todo el botón. `ink` es blanco sobre tinta (18:1). `quiet` es cristal con
+ * filo blanco y tinta (15.7:1 en el peor punto del fondo). Deshabilitado: tinta suave sobre blanco translúcido (7.2:1).
  */
+const DISABLED =
+  'disabled:bg-none disabled:bg-white/60 disabled:text-ink-soft disabled:shadow-none aria-disabled:bg-none aria-disabled:bg-white/60 aria-disabled:text-ink-soft aria-disabled:shadow-none'
+
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    'bg-accent text-ink shadow-soft hover:bg-[#e85f10] active:bg-[#db560a] disabled:bg-line disabled:text-ink-soft disabled:shadow-none aria-disabled:bg-line aria-disabled:text-ink-soft aria-disabled:shadow-none',
-  ink: 'bg-graphite text-white shadow-soft hover:bg-[#2a2a2a] active:bg-black disabled:bg-line disabled:text-ink-soft disabled:shadow-none aria-disabled:bg-line aria-disabled:text-ink-soft aria-disabled:shadow-none',
+  primary: `bg-linear-to-b from-accent-deep to-accent-text text-white shadow-btn hover:from-accent-text hover:to-accent-dark active:bg-none active:bg-accent-dark ${DISABLED}`,
+  ink: `bg-ink text-white shadow-soft hover:bg-ink-hover active:bg-black ${DISABLED}`,
   quiet:
-    'border border-line-strong bg-surface text-ink hover:bg-hover active:bg-hover disabled:text-ink-soft aria-disabled:text-ink-soft',
+    'lq-glass text-ink hover:bg-white/80 active:bg-white disabled:text-ink-soft disabled:shadow-none aria-disabled:text-ink-soft aria-disabled:shadow-none',
   link: 'rounded-md px-1 text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2 disabled:text-ink-soft aria-disabled:text-ink-soft',
 }
 
 const SIZES: Record<ButtonSize, string> = {
   md: 'min-h-11 px-5 text-[15px]',
-  lg: 'min-h-13 px-6 text-base',
+  lg: 'min-h-14 px-7 text-base',
 }
 
 /** Clases de un botón, para aplicarlas a un `<Link>` u otro elemento sin duplicar el estilo. */
 export function buttonStyles({ variant = 'primary', size = 'md', fullWidth, className }: StyleOptions = {}): string {
   return cn(
-    'inline-flex select-none items-center justify-center gap-2 font-semibold leading-none transition-[background-color,transform] duration-150 active:scale-[0.98]',
+    'inline-flex select-none items-center justify-center gap-2 font-semibold leading-none transition-[background-color,box-shadow,transform] duration-150 active:scale-[0.98] active:shadow-none',
     variant !== 'link' && 'rounded-full',
     VARIANTS[variant],
     variant === 'link' ? 'min-h-11' : SIZES[size],

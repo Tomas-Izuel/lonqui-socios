@@ -1,5 +1,6 @@
 import type { Profile } from '@lonqui/core'
 import { Lock } from 'lucide-react'
+import { Cristal } from '@/views/ui/cristal'
 import { Reveal } from '@/views/ui/reveal'
 import { ScreenHeader } from '@/views/ui/screen-header'
 import { SectionHeading } from '@/views/ui/section-heading'
@@ -28,31 +29,27 @@ export function DatosScreen({ profile, updateContact }: DatosScreenProps) {
       <ScreenHeader title="Mis datos" backHref="/perfil" />
       <Reveal className="space-y-8 px-5">
         <section aria-labelledby="contacto-titulo">
-          <SectionHeading id="contacto-titulo">
-            Contacto
-          </SectionHeading>
+          <SectionHeading id="contacto-titulo">Contacto</SectionHeading>
           <Surface>
             <ContactForm action={updateContact} phone={profile.phone} email={profile.email} />
           </Surface>
         </section>
 
         <section aria-labelledby="club-titulo">
-          <SectionHeading id="club-titulo">
-            Datos que fija el club
-          </SectionHeading>
-          <Surface padded={false}>
-            <dl className="divide-y divide-line">
+          <SectionHeading id="club-titulo">Datos que fija el club</SectionHeading>
+          <Cristal variant="list" still>
+            <dl className="divide-y divide-line/70">
               {fixed.map(({ label, value, measure }) => (
-                <div key={label} className="px-5 py-3.5">
+                <div key={label} className="px-4 py-3.5">
                   <dt className="text-sm text-ink-soft">{label}</dt>
-                  <dd className={measure ? 'num mt-0.5 text-base font-semibold text-ink' : 'mt-0.5 text-base font-semibold text-ink'}>
+                  <dd className={measure ? 'num mt-0.5 text-base font-bold text-ink' : 'mt-0.5 text-base font-bold text-ink'}>
                     {value}
                   </dd>
                 </div>
               ))}
             </dl>
-          </Surface>
-          <p className="mt-3 flex items-start gap-2 px-1 text-sm text-ink-soft">
+          </Cristal>
+          <p className="mt-3 flex items-start gap-2 text-sm text-ink-soft">
             <Lock aria-hidden="true" className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
             <span>Para cambiarlo, hablá con la Comisión.</span>
           </p>

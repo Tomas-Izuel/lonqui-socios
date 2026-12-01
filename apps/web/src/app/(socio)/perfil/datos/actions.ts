@@ -1,5 +1,6 @@
 'use server'
 
+import { DEMO_NOT_SAVED, isDemoMode } from '@/lib/demo'
 import type { FormState } from '@/views/perfil/form-state'
 
 const PHONE_EXAMPLE = '11 5555 5555'
@@ -39,6 +40,7 @@ export async function updateContactAction(_previous: FormState, formData: FormDa
     return { status: 'error', message: 'Revisá los datos marcados y volvé a guardar.', fieldErrors, values }
   }
 
+  if (isDemoMode()) return { status: 'info', message: DEMO_NOT_SAVED, values }
   await new Promise((resolve) => setTimeout(resolve, 700))
   return { status: 'success', message: 'Listo, guardamos tu teléfono y tu email.', values }
 }
